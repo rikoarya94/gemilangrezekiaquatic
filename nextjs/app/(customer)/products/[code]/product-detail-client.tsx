@@ -48,14 +48,17 @@ export function ProductDetailClient({ fish, userId }: { fish: FishDetail; userId
     
     setAddingToCart(true);
     try {
-      const res = await fetch("/api/cart", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fishId: fish.id }),
-      });
-      if (res.ok) {
+      // Import secara dinamis agar tidak error server action, atau kita import di atas.
+      // Kita panggil server action addToCart.
+      const { addToCart } = await import("@/app/actions/cart");
+      const res = await addToCart(userId, fish.id);
+      
+      if (res.success) {
         router.push("/cart");
         router.refresh(); // Refresh to update cart count in header
+      } else {
+        console.error(res.error);
+        alert(res.error || "Failed to add to cart");
       }
     } catch (e) {
       console.error(e);

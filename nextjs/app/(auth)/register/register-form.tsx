@@ -64,17 +64,17 @@ export function RegisterForm() {
 
   return (
     <AuthLayout
-      title="Create an account"
-      description="Enter your details below to create your account"
-      quote="The implementation was seamless and the results were immediate. I couldn't be happier with the platform."
-      quoteAuthor="Alex Rivera"
+      title="Create Sanctuary Account"
+      description="Enter your details below to register as a private collector"
+      quote="Access rare specimens, private bloodlines, and direct concierge service reserved for connoisseurs."
+      quoteAuthor="Gemilang Rezeki Vault"
       alternateLink={{ text: "Sign In", href: "/login" }}
     >
       <div className="grid gap-6">
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="grid gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="name" className={form.formState.errors.name ? "text-destructive" : ""}>
+              <Label htmlFor="name" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
                 Full Name
               </Label>
               <Input
@@ -86,17 +86,19 @@ export function RegisterForm() {
                 autoCorrect="off"
                 disabled={isLoading}
                 {...form.register("name")}
-                className={form.formState.errors.name ? "border-destructive focus-visible:ring-destructive/20" : ""}
+                className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                  form.formState.errors.name ? "border-red-500/50" : ""
+                }`}
               />
               {form.formState.errors.name && (
-                <p className="text-[0.8rem] font-medium text-destructive">
+                <p className="text-[0.75rem] font-light text-red-400">
                   {form.formState.errors.name.message}
                 </p>
               )}
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="email" className={form.formState.errors.email ? "text-destructive" : ""}>
-                Email
+              <Label htmlFor="email" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
+                Email Address
               </Label>
               <Input
                 id="email"
@@ -107,87 +109,91 @@ export function RegisterForm() {
                 autoCorrect="off"
                 disabled={isLoading}
                 {...form.register("email")}
-                className={form.formState.errors.email ? "border-destructive focus-visible:ring-destructive/20" : ""}
+                className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                  form.formState.errors.email ? "border-red-500/50" : ""
+                }`}
               />
               {form.formState.errors.email && (
-                <p className="text-[0.8rem] font-medium text-destructive">
+                <p className="text-[0.75rem] font-light text-red-400">
                   {form.formState.errors.email.message}
                 </p>
               )}
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="password" className={form.formState.errors.password ? "text-destructive" : ""}>
+              <Label htmlFor="password" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
                 Password
               </Label>
               <Input
                 id="password"
-                placeholder="Password"
+                placeholder="••••••••"
                 type="password"
                 autoCapitalize="none"
                 autoComplete="new-password"
                 autoCorrect="off"
                 disabled={isLoading}
                 {...form.register("password")}
-                className={form.formState.errors.password ? "border-destructive focus-visible:ring-destructive/20" : ""}
+                className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                  form.formState.errors.password ? "border-red-500/50" : ""
+                }`}
               />
               {form.formState.errors.password && (
-                <p className="text-[0.8rem] font-medium text-destructive">
+                <p className="text-[0.75rem] font-light text-red-400">
                   {form.formState.errors.password.message}
                 </p>
               )}
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="confirmPassword" className={form.formState.errors.confirmPassword ? "text-destructive" : ""}>
+              <Label htmlFor="confirmPassword" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
                 Confirm Password
               </Label>
               <Input
                 id="confirmPassword"
-                placeholder="Confirm Password"
+                placeholder="••••••••"
                 type="password"
                 autoCapitalize="none"
                 autoComplete="new-password"
                 autoCorrect="off"
                 disabled={isLoading}
                 {...form.register("confirmPassword")}
-                className={form.formState.errors.confirmPassword ? "border-destructive focus-visible:ring-destructive/20" : ""}
+                className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                  form.formState.errors.confirmPassword ? "border-red-500/50" : ""
+                }`}
               />
               {form.formState.errors.confirmPassword && (
-                <p className="text-[0.8rem] font-medium text-destructive">
+                <p className="text-[0.75rem] font-light text-red-400">
                   {form.formState.errors.confirmPassword.message}
                 </p>
               )}
             </div>
-            <Button type="submit" disabled={isLoading}>
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="w-full h-12 border border-amber-300/40 bg-amber-300/10 text-amber-100 hover:bg-amber-300/20 text-[11px] tracking-[0.3em] uppercase transition-all duration-300 rounded-none shadow-none mt-2"
+            >
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin text-amber-200" />}
               Create Account
             </Button>
           </div>
         </form>
       </div>
 
-      <p className="px-8 text-center text-sm text-muted-foreground">
+      <p className="px-8 text-center text-xs text-white/50 font-light">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="underline underline-offset-4 hover:text-primary"
+          className="text-amber-200/90 hover:text-amber-100 transition-colors uppercase text-[10px] tracking-wider"
         >
           Sign In
         </Link>
       </p>
 
-      <p className="px-8 text-center text-[10px] text-muted-foreground/50">
-        By clicking continue, you agree to our{" "}
-        <Link
-          href="/terms"
-          className="underline underline-offset-4 hover:text-primary"
-        >
+      <p className="px-8 text-center text-[9px] text-white/30 font-light leading-relaxed">
+        By continuing, you agree to our{" "}
+        <Link href="/terms" className="hover:text-white/60 transition-colors">
           Terms of Service
         </Link>{" "}
         and{" "}
-        <Link
-          href="/privacy"
-          className="underline underline-offset-4 hover:text-primary"
-        >
+        <Link href="/privacy" className="hover:text-white/60 transition-colors">
           Privacy Policy
         </Link>
         .

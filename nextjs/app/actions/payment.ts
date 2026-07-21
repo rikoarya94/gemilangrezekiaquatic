@@ -116,6 +116,11 @@ export async function checkoutCart(): Promise<PaymentLinkResult> {
       })
     }
 
+    const SHIPPING = 2_500_000;
+    const QUARANTINE = 1_500_000;
+    const TAX = totalAmount * 0.1;
+    totalAmount = totalAmount + SHIPPING + QUARANTINE + TAX;
+
     if (orderItemsData.length === 0) {
       return { error: "Tidak ada item valid di keranjang." };
     }

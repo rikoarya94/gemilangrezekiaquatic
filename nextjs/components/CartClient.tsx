@@ -3,6 +3,7 @@
 import { useCartStore } from "@/store/useCartStore";
 import { useEffect, useState, useTransition, useRef } from "react";
 import { mergeCartAction, removeFromCart, updateCartItemQuantity } from "@/app/actions/cart";
+import { checkoutCart } from "@/app/actions/payment";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Minus, Plus, Trash2, ArrowRight, Sparkles, ShieldCheck } from "lucide-react";
@@ -35,6 +36,8 @@ export function CartClient({ userId, serverItems }: CartClientProps) {
   const router = useRouter();
   const isSyncingRef = useRef(false);
   const [isPending, startTransition] = useTransition();
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -116,6 +119,28 @@ export function CartClient({ userId, serverItems }: CartClientProps) {
         });
       });
     }
+  };
+
+  const handleCheckoutClick = () => {
+    if (!userId) {
+      router.push("/auth/login?callbackUrl=/cart");
+      return;
+    }
+    setShowConfirmModal(true);
+  };
+
+  const confirmCheckout = () => {
+    setIsCheckingOut(true);
+    startTransition(async () => {
+      const res = await checkoutCart();
+      if (res.url) {
+        window.location.href = res.url;
+      } else if (res.error) {
+        alert(res.error);
+        setIsCheckingOut(false);
+        setShowConfirmModal(false);
+      }
+    });
   };
 
   return (
@@ -258,11 +283,12 @@ export function CartClient({ userId, serverItems }: CartClientProps) {
                 </div>
 
                 <button
-                  onClick={() => router.push(userId ? "/checkout" : "/auth/login?callbackUrl=/checkout")}
+                  onClick={handleCheckoutClick}
+                  disabled={isPending || isCheckingOut}
                   className="group relative overflow-hidden h-14 border flex items-center justify-center gap-3 text-[11px] tracking-[0.3em] uppercase transition-all duration-500 border-amber-300/40 bg-amber-300/4 text-amber-100 hover:bg-amber-300/8"
                 >
-                  Secure This Specimen
-                  <ArrowRight size={14} strokeWidth={1.2} className="transition-transform group-hover:translate-x-1" />
+                  {isCheckingOut ? "Processing..." : "Secure This Specimen"}
+                  {!isCheckingOut && <ArrowRight size={14} strokeWidth={1.2} className="transition-transform group-hover:translate-x-1" />}
                 </button>
 
                 <div className="flex items-start gap-3 pt-4 border-t border-white/5">
@@ -276,6 +302,38 @@ export function CartClient({ userId, serverItems }: CartClientProps) {
           </div>
         )}
       </div>
+
+      {/* Confirmation Modal */}
+      {showConfirmModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="w-full max-w-md bg-zinc-950 border border-amber-300/20 p-8 flex flex-col gap-6"
+          >
+            <h3 className="font-display text-2xl text-amber-200">Confirm Reservation</h3>
+            <p className="text-sm font-light text-white/70">
+              Are you sure you want to secure these specimens? This will create a secure Xendit invoice for your acquisition.
+            </p>
+            <div className="flex gap-4 mt-2">
+              <button
+                onClick={() => setShowConfirmModal(false)}
+                disabled={isCheckingOut}
+                className="flex-1 py-3 text-[10px] tracking-[0.2em] uppercase border border-white/20 text-white/70 hover:bg-white/5 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmCheckout}
+                disabled={isCheckingOut}
+                className="flex-1 py-3 text-[10px] tracking-[0.2em] uppercase bg-amber-200 text-black font-semibold hover:bg-amber-300 transition-colors flex items-center justify-center"
+              >
+                {isCheckingOut ? "Processing..." : "Yes, Secure It"}
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      )}
     </div>
   );
 }
