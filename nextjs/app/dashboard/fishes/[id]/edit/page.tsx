@@ -53,10 +53,10 @@ export default async function EditFishPage({ params }: EditFishPageProps) {
   })
 
   return (
-    <EditFishClient 
-      fish={fish} 
-      products={products} 
-      bloodlines={bloodlines} 
+    <EditFishClient
+      fish={fish}
+      products={products}
+      bloodlines={bloodlines}
     />
   )
 }

@@ -15,13 +15,14 @@ import { Label } from "@/components/ui/label"
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { Switch } from "@/components/ui/switch"
 import { FishForm } from "../../fish-form"
-import { 
-  addFishImage, 
-  deleteFishImage, 
-  addFishVideo, 
-  deleteFishVideo, 
-  addCertificate, 
-  deleteCertificate 
+import {
+  addFishImage,
+  addFishImageFile,
+  deleteFishImage,
+  addFishVideo,
+  deleteFishVideo,
+  addCertificate,
+  deleteCertificate
 } from "@/app/actions/fish"
 
 interface EditFishClientProps {
@@ -50,8 +51,13 @@ export default function EditFishClient({ fish, products, bloodlines }: EditFishC
 
   // Mutations
   const uploadImageMutation = useMutation({
-    mutationFn: async ({ base64, featured }: { base64: string; featured: boolean }) => {
-      return await addFishImage(fish.id, base64, featured, fish.images.length)
+    mutationFn: async ({ file, featured }: { file: File; featured: boolean }) => {
+      const formData = new FormData()
+      formData.append("file", file)
+      formData.append("fishId", fish.id)
+      formData.append("featured", featured.toString())
+      formData.append("sortOrder", fish.images.length.toString())
+      return await addFishImageFile(formData)
     },
     onSuccess: async (result) => {
       setIsImageUploading(false)
@@ -131,7 +137,7 @@ export default function EditFishClient({ fish, products, bloodlines }: EditFishC
       setCertDate("")
       setCertFileBase64("")
       if (certFileInputRef.current) certFileInputRef.current.value = ""
-      
+
       if (result.success) {
         toast.success(result.success)
         await queryClient.invalidateQueries({ queryKey: ["fishes"] })
@@ -170,13 +176,8 @@ export default function EditFishClient({ fish, products, bloodlines }: EditFishC
       }
 
       setIsImageUploading(true)
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        // Set first image as featured by default if no images exist
-        const isFeatured = fish.images.length === 0
-        uploadImageMutation.mutate({ base64: reader.result as string, featured: isFeatured })
-      }
-      reader.readAsDataURL(file)
+      const isFeatured = fish.images.length === 0
+      uploadImageMutation.mutate({ file, featured: isFeatured })
     }
   }
 
@@ -216,7 +217,7 @@ export default function EditFishClient({ fish, products, bloodlines }: EditFishC
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Edit Fish</h1>
           <p className="text-muted-foreground">
-            Code: <code className="text-zinc-900 dark:text-zinc-100 font-semibold">{fish.code}</code>
+            Code: <code className="text-zinc-900 dark:text-foreground transition-colors duration-500 font-semibold">{fish.code}</code>
           </p>
         </div>
         <Button variant="outline" onClick={() => router.push("/dashboard/fishes")}>
@@ -246,8 +247,8 @@ export default function EditFishClient({ fish, products, bloodlines }: EditFishC
         <TabsContent value="media" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Fish Gallery</CardTitle>
-              <CardDescription>Upload multiple photos of this koi. The first one will be featured.</CardDescription>
+              <CardTitle>Fish Images</CardTitle>
+              <CardDescription>Upload multiple photos of this fish. The first one will be featured.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -277,7 +278,7 @@ export default function EditFishClient({ fish, products, bloodlines }: EditFishC
                 <button
                   onClick={() => imageInputRef.current?.click()}
                   disabled={isImageUploading}
-                  className="aspect-4/3 rounded-md border border-dashed flex flex-col gap-2 items-center justify-center text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-900 transition"
+                  className="aspect-4/3 rounded-md border border-dashed flex flex-col gap-2 items-center justify-center text-muted-foreground hover:text-zinc-900 dark:hover:text-foreground transition-colors duration-500 hover:border-border transition"
                 >
                   {isImageUploading ? (
                     <Loader2 className="h-6 w-6 animate-spin" />
@@ -370,7 +371,7 @@ export default function EditFishClient({ fish, products, bloodlines }: EditFishC
             <CardContent className="space-y-6">
               <form onSubmit={handleAddCertificate} className="space-y-4 border p-4 rounded-md bg-muted/20 max-w-xl">
                 <h3 className="text-sm font-semibold">Upload New Certificate</h3>
-                
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="cert-num">Certificate Number</Label>
@@ -386,7 +387,7 @@ export default function EditFishClient({ fish, products, bloodlines }: EditFishC
                     <Label htmlFor="cert-issuer">Issuer / Breeder</Label>
                     <Input
                       id="cert-issuer"
-                      placeholder="E.g., Dainichi Koi Farm"
+                      placeholder="E.g., Gemilang Rezeki Aquatic"
                       value={certIssuer}
                       onChange={(e) => setCertIssuer(e.target.value)}
                     />

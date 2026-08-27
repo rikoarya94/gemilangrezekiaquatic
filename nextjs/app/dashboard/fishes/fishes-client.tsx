@@ -21,6 +21,7 @@ export default function FishesClient() {
       const data = await getFishes()
       return data as Fish[]
     },
+    refetchOnWindowFocus: false,
   })
 
   const deleteMutation = useMutation({
@@ -51,7 +52,7 @@ export default function FishesClient() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Fishes</h1>
           <p className="text-muted-foreground">
-            Manage your individual koi fish stock items, codes, and pricing.
+            Manage your individual fish stock items, codes, and pricing.
           </p>
         </div>
         <Link href="/dashboard/fishes/create">

@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { useSearchParams, useRouter } from "next/navigation"
 import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { useForm, Controller } from "react-hook-form"
@@ -25,6 +26,9 @@ type LoginFormValues = z.infer<typeof LoginSchema>
 export function LoginForm() {
   const [showTwoFactor, setShowTwoFactor] = useState(false)
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const callbackUrl = searchParams.get("callbackUrl")
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(LoginSchema),
@@ -39,7 +43,7 @@ export function LoginForm() {
     setIsLoading(true)
     
     try {
-      const result = await login(data)
+      const result = await login(data, callbackUrl)
 
       if (result?.error) {
         toast.error(result.error)
@@ -54,7 +58,22 @@ export function LoginForm() {
       }
 
       toast.success("Signed in successfully")
-      window.location.assign("/dashboard")
+      
+      const referrer = document.referrer;
+      const isSameHost = referrer.includes(window.location.host);
+      const isNotAuthPage = !referrer.includes("/login") && !referrer.includes("/register");
+      
+      router.refresh();
+
+      if (result?.role === "ADMIN") {
+        router.push("/dashboard");
+      } else if (callbackUrl) {
+        router.push(callbackUrl);
+      } else if (window.history.length > 1 && isSameHost && isNotAuthPage) {
+        router.back();
+      } else {
+        router.push("/user");
+      }
     } catch {
       toast.error("Something went wrong. Please try again.")
       setIsLoading(false)
@@ -74,7 +93,7 @@ export function LoginForm() {
           <div className="grid gap-4">
             {showTwoFactor && (
               <div className="grid gap-4 justify-items-center">
-                <Label htmlFor="code" className="text-center text-[10px] tracking-[0.2em] uppercase text-amber-200/80">Two-Factor Code</Label>
+                <Label htmlFor="code" className="text-center text-[10px] tracking-[0.2em] uppercase text-primary/80">Two-Factor Code</Label>
                 <Controller
                   control={form.control}
                   name="code"
@@ -101,7 +120,7 @@ export function LoginForm() {
                     {form.formState.errors.code.message}
                   </p>
                 )}
-                <p className="text-xs text-white/40 text-center font-light">
+                <p className="text-xs text-foreground transition-colors duration-500/40 text-center font-light">
                   Enter the 6-digit code from your authenticator app.
                 </p>
               </div>
@@ -109,7 +128,7 @@ export function LoginForm() {
             {!showTwoFactor && (
               <>
                 <div className="grid gap-2">
-                  <Label htmlFor="email" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
+                  <Label htmlFor="email" className="text-[10px] tracking-[0.2em] uppercase text-foreground transition-colors duration-500/70">
                     Email Address
                   </Label>
                   <Input
@@ -121,7 +140,7 @@ export function LoginForm() {
                     autoCorrect="off"
                     disabled={isLoading}
                     {...form.register("email")}
-                    className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                    className={`bg-background transition-colors duration-500/80 border-border focus-visible:ring-primary/30 focus-visible:border-primary/60 text-foreground transition-colors duration-500 placeholder:text-foreground transition-colors duration-500/20 h-11 text-xs rounded-none transition-all ${
                       form.formState.errors.email ? "border-red-500/50" : ""
                     }`}
                   />
@@ -133,12 +152,12 @@ export function LoginForm() {
                 </div>
                 <div className="grid gap-2">
                   <div className="flex items-center justify-between">
-                    <Label htmlFor="password" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
+                    <Label htmlFor="password" className="text-[10px] tracking-[0.2em] uppercase text-foreground transition-colors duration-500/70">
                       Password
                     </Label>
                     <Link
                       href="/forgot-password"
-                      className="text-[10px] tracking-wider text-amber-200/70 hover:text-amber-100 transition-colors uppercase"
+                      className="text-[10px] tracking-wider text-primary/70 hover:text-primary transition-colors uppercase"
                     >
                       Forgot?
                     </Link>
@@ -153,7 +172,7 @@ export function LoginForm() {
                     autoCorrect="off"
                     disabled={isLoading}
                     {...form.register("password")}
-                    className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                    className={`bg-background transition-colors duration-500/80 border-border focus-visible:ring-primary/30 focus-visible:border-primary/60 text-foreground transition-colors duration-500 placeholder:text-foreground transition-colors duration-500/20 h-11 text-xs rounded-none transition-all ${
                       form.formState.errors.password ? "border-red-500/50" : ""
                     }`}
                   />
@@ -168,32 +187,32 @@ export function LoginForm() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full h-12 border border-amber-300/40 bg-amber-300/10 text-amber-100 hover:bg-amber-300/20 text-[11px] tracking-[0.3em] uppercase transition-all duration-300 rounded-none shadow-none mt-2"
+              className="w-full h-12 border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 text-[11px] tracking-[0.3em] uppercase transition-all duration-300 rounded-none shadow-none mt-2"
             >
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin text-amber-200" />}
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin text-primary" />}
               {showTwoFactor ? "Confirm Code" : "Sign In to Vault"}
             </Button>
           </div>
         </form>
       </div>
 
-      <p className="px-8 text-center text-xs text-white/50 font-light">
+      <p className="px-8 text-center text-xs text-foreground transition-colors duration-500/50 font-light">
         Don&apos;t have an account?{" "}
         <Link
           href="/register"
-          className="text-amber-200/90 hover:text-amber-100 transition-colors uppercase text-[10px] tracking-wider"
+          className="text-primary/90 hover:text-primary transition-colors uppercase text-[10px] tracking-wider"
         >
           Create Account
         </Link>
       </p>
 
-      <p className="px-8 text-center text-[9px] text-white/30 font-light leading-relaxed">
+      <p className="px-8 text-center text-[9px] text-foreground transition-colors duration-500/30 font-light leading-relaxed">
         By continuing, you agree to our{" "}
-        <Link href="/terms" className="hover:text-white/60 transition-colors">
+        <Link href="/terms" className="hover:text-foreground transition-colors duration-500/60 transition-colors">
           Terms of Service
         </Link>{" "}
         and{" "}
-        <Link href="/privacy" className="hover:text-white/60 transition-colors">
+        <Link href="/privacy" className="hover:text-foreground transition-colors duration-500/60 transition-colors">
           Privacy Policy
         </Link>
         .

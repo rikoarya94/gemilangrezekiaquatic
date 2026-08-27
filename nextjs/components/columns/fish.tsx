@@ -30,13 +30,12 @@ export interface Fish {
   status: FishStatus
   featured: boolean
   productId: string
-  bloodlineId: string | null
   product: {
     name: string
+    bloodline: {
+      name: string
+    } | null
   }
-  bloodline: {
-    name: string
-  } | null
   images: {
     url: string
     featured: boolean
@@ -86,7 +85,7 @@ export const getFishColumns = (onDelete: (id: string) => void): ColumnDef<Fish, 
   },
   {
     accessorKey: "product.name",
-    header: "Product",
+    header: "Category",
     cell: ({ row }) => row.original.product?.name || "-",
   },
   {

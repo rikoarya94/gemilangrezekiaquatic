@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Plus, Minus, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const spring = { type: "spring" as const, mass: 1, stiffness: 50, damping: 20 };
 
@@ -20,32 +21,32 @@ const services = [
   {
     title: "Private Collection Advisory",
     text: "Tailored guidance for building a world-class living portfolio of rare aquatic species.",
-    img: "https://images.unsplash.com/photo-1518063853177-3e6e7d69512f?auto=format&fit=crop&q=80&w=1200",
+    img: "/atelier/collection_advisory.png",
   },
   {
     title: "Specimen Curation",
     text: "Exclusive sourcing of champion-grade Super Red Arowana, Discus, and exotic predators.",
-    img: "https://images.unsplash.com/photo-1520637836862-4d197d17c55a?auto=format&fit=crop&q=80&w=1200",
+    img: "/atelier/specimen_curation.png",
   },
   {
     title: "DNA & Bloodline Verification",
     text: "Rigorous genetic screening and authentication for absolute provenance.",
-    img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=1200",
+    img: "/atelier/dna_verification.png",
   },
   {
     title: "Aquarium & Pond Planning",
     text: "Bespoke architectural integration of aquatic environments into luxury residences.",
-    img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200",
+    img: "/atelier/pond_planning.png",
   },
   {
     title: "International Shipping",
     text: "Climate-controlled, secure global transport with dedicated concierge escorts.",
-    img: "https://images.unsplash.com/photo-1558235281-a96bcbf12eab?auto=format&fit=crop&q=80&w=1200",
+    img: "/atelier/international_shipping.png",
   },
   {
     title: "Lifetime Aftercare",
     text: "Ongoing ecosystem maintenance, veterinary care, and nutritional programming.",
-    img: "https://images.unsplash.com/photo-1583212292454-1fe6229603b7?auto=format&fit=crop&q=80&w=1200",
+    img: "/atelier/lifetime_aftercare.png",
   },
 ];
 
@@ -150,7 +151,7 @@ export function AtelierClient() {
             custom={3} initial="hidden" animate="visible" variants={fadeUp}
             className="flex flex-col sm:flex-row items-center gap-6"
           >
-            <a href="#consultation" className="group h-14 px-8 flex items-center justify-center gap-3 bg-[#A9844A] text-white text-[11px] tracking-[0.2em] uppercase hover:bg-[#8F6D3B] transition-colors duration-500 w-full sm:w-auto">
+            <a href="#consultation" className="group h-14 px-8 flex items-center justify-center gap-3 bg-[#A9844A] text-foreground text-[11px] tracking-[0.2em] uppercase hover:bg-[#8F6D3B] transition-colors duration-500 w-full sm:w-auto">
               Schedule a Private Consultation
             </a>
             <Link href="/products" className="group h-14 px-8 flex items-center justify-center gap-3 border border-[#D8D2C4] text-[#2A2825] text-[11px] tracking-[0.2em] uppercase hover:border-[#A9844A] transition-colors duration-500 w-full sm:w-auto">
@@ -185,7 +186,7 @@ export function AtelierClient() {
                 className="group flex flex-col"
               >
                 <div className="relative aspect-[4/5] overflow-hidden mb-8 bg-[#F8F6F2]">
-                  <img src={s.img} alt={s.title} className="absolute inset-0 w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-[2s] ease-out opacity-90 mix-blend-multiply grayscale-[20%]" />
+                  <Image src={s.img} alt={s.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover scale-100 group-hover:scale-105 transition-transform duration-[2s] ease-out opacity-90 mix-blend-multiply grayscale-[20%]" />
                 </div>
                 <h3 className="font-display text-2xl text-[#1A1918] mb-4 group-hover:text-[#A9844A] transition-colors">{s.title}</h3>
                 <p className="text-[#5A5753] font-light leading-relaxed">{s.text}</p>
@@ -231,14 +232,14 @@ export function AtelierClient() {
       </section>
 
       {/* 4. WHO WE SERVE & 6. TESTIMONIALS (Combined Layout) */}
-      <section className="py-32 px-6 md:px-12 bg-[#1A1918] text-[#F8F6F2]">
+      <section className="py-32 px-6 md:px-12 border-y border-[#D8D2C4]/50">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20">
           
           <div>
-            <h2 className="font-display text-4xl md:text-5xl mb-12 text-white">Who We Serve</h2>
+            <h2 className="font-display text-4xl md:text-5xl mb-12 text-[#1A1918]">Who We Serve</h2>
             <ul className="flex flex-col gap-6">
               {clients.map((c, i) => (
-                <li key={i} className="flex items-center gap-4 text-lg font-light text-[#D8D2C4] border-b border-white/10 pb-6">
+                <li key={i} className="flex items-center gap-4 text-lg font-light text-[#5A5753] border-b border-[#D8D2C4] pb-6">
                   <CheckCircle2 size={16} className="text-[#A9844A]" strokeWidth={1.5} />
                   {c}
                 </li>
@@ -247,7 +248,7 @@ export function AtelierClient() {
           </div>
 
           <div className="flex flex-col gap-12">
-            <h2 className="font-display text-4xl md:text-5xl mb-2 text-white">Client Voices</h2>
+            <h2 className="font-display text-4xl md:text-5xl mb-2 text-[#1A1918]">Client Voices</h2>
             {testimonials.map((t, i) => (
               <motion.div
                 key={i}
@@ -255,9 +256,9 @@ export function AtelierClient() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ ...spring, delay: i * 0.1 }}
-                className="bg-white/5 border border-white/10 p-10 backdrop-blur-sm"
+                className="bg-white border border-[#D8D2C4]/70 p-10 shadow-sm"
               >
-                <p className="font-display text-2xl leading-relaxed text-white mb-6">&quot;{t.quote}&quot;</p>
+                <p className="font-display text-2xl leading-relaxed text-[#2A2825] mb-6">&quot;{t.quote}&quot;</p>
                 <span className="text-[10px] tracking-[0.2em] uppercase text-[#A9844A]">{t.author}</span>
               </motion.div>
             ))}
@@ -336,7 +337,7 @@ export function AtelierClient() {
               <textarea rows={4} className="w-full border-b border-[#D8D2C4] bg-transparent pb-3 text-[#2A2825] focus:border-[#A9844A] outline-none transition-colors resize-none" placeholder="Tell us about your space and vision..."></textarea>
             </div>
 
-            <button type="button" className="mt-8 h-16 w-full flex items-center justify-center bg-[#A9844A] text-white text-[11px] tracking-[0.2em] uppercase hover:bg-[#8F6D3B] transition-colors duration-500">
+            <button type="button" className="mt-8 h-16 w-full flex items-center justify-center bg-[#A9844A] text-foreground text-[11px] tracking-[0.2em] uppercase hover:bg-[#8F6D3B] transition-colors duration-500">
               Request Private Consultation
             </button>
           </form>
@@ -348,7 +349,7 @@ export function AtelierClient() {
         <div className="max-w-2xl mx-auto flex flex-col items-center">
           <div className="w-12 h-px bg-[#A9844A] mb-12" />
           <h2 className="font-display text-5xl md:text-7xl text-[#1A1918] mb-10 leading-[1.1]">Begin Your Collection Journey</h2>
-          <a href="#consultation" className="group h-14 px-10 flex items-center justify-center gap-3 border border-[#A9844A] text-[#A9844A] text-[11px] tracking-[0.2em] uppercase hover:bg-[#A9844A] hover:text-white transition-all duration-500">
+          <a href="#consultation" className="group h-14 px-10 flex items-center justify-center gap-3 border border-[#A9844A] text-[#A9844A] text-[11px] tracking-[0.2em] uppercase hover:bg-[#A9844A] hover:text-foreground transition-all duration-500">
             Schedule Consultation <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
           </a>
         </div>

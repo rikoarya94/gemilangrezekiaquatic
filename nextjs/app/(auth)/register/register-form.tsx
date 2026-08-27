@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { useSearchParams, useRouter } from "next/navigation"
 import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { signIn } from "next-auth/react"
@@ -21,6 +22,9 @@ type RegisterFormValues = z.infer<typeof RegisterFormSchema>
 
 export function RegisterForm() {
   const [isLoading, setIsLoading] = useState<boolean>(false)
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const callbackUrl = searchParams.get("callbackUrl")
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(RegisterFormSchema),
@@ -51,11 +55,31 @@ export function RegisterForm() {
       toast.success("Account created! Logging you in...")
       
       // Auto login after registration
-      await signIn("credentials", {
+      const signInResult = await signIn("credentials", {
         email: data.email,
         password: data.password,
-        callbackUrl: "/dashboard",
+        redirect: false,
       })
+
+      if (signInResult?.error) {
+        toast.error("Failed to auto-login. Please sign in manually.")
+        router.push("/login")
+        return
+      }
+
+      const referrer = document.referrer;
+      const isSameHost = referrer.includes(window.location.host);
+      const isNotAuthPage = !referrer.includes("/login") && !referrer.includes("/register");
+      
+      router.refresh();
+
+      if (callbackUrl) {
+        router.push(callbackUrl);
+      } else if (window.history.length > 1 && isSameHost && isNotAuthPage) {
+        router.back();
+      } else {
+        router.push("/user");
+      }
     } catch {
       toast.error("Something went wrong. Please try again.")
       setIsLoading(false)
@@ -74,7 +98,7 @@ export function RegisterForm() {
         <form onSubmit={form.handleSubmit(onSubmit)}>
           <div className="grid gap-4">
             <div className="grid gap-2">
-              <Label htmlFor="name" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
+              <Label htmlFor="name" className="text-[10px] tracking-[0.2em] uppercase text-foreground transition-colors duration-500/70">
                 Full Name
               </Label>
               <Input
@@ -86,7 +110,7 @@ export function RegisterForm() {
                 autoCorrect="off"
                 disabled={isLoading}
                 {...form.register("name")}
-                className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                className={`bg-background transition-colors duration-500/80 border-border focus-visible:ring-primary/30 focus-visible:border-primary/60 text-foreground transition-colors duration-500 placeholder:text-foreground transition-colors duration-500/20 h-11 text-xs rounded-none transition-all ${
                   form.formState.errors.name ? "border-red-500/50" : ""
                 }`}
               />
@@ -97,7 +121,7 @@ export function RegisterForm() {
               )}
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="email" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
+              <Label htmlFor="email" className="text-[10px] tracking-[0.2em] uppercase text-foreground transition-colors duration-500/70">
                 Email Address
               </Label>
               <Input
@@ -109,7 +133,7 @@ export function RegisterForm() {
                 autoCorrect="off"
                 disabled={isLoading}
                 {...form.register("email")}
-                className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                className={`bg-background transition-colors duration-500/80 border-border focus-visible:ring-primary/30 focus-visible:border-primary/60 text-foreground transition-colors duration-500 placeholder:text-foreground transition-colors duration-500/20 h-11 text-xs rounded-none transition-all ${
                   form.formState.errors.email ? "border-red-500/50" : ""
                 }`}
               />
@@ -120,7 +144,7 @@ export function RegisterForm() {
               )}
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="password" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
+              <Label htmlFor="password" className="text-[10px] tracking-[0.2em] uppercase text-foreground transition-colors duration-500/70">
                 Password
               </Label>
               <Input
@@ -132,7 +156,7 @@ export function RegisterForm() {
                 autoCorrect="off"
                 disabled={isLoading}
                 {...form.register("password")}
-                className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                className={`bg-background transition-colors duration-500/80 border-border focus-visible:ring-primary/30 focus-visible:border-primary/60 text-foreground transition-colors duration-500 placeholder:text-foreground transition-colors duration-500/20 h-11 text-xs rounded-none transition-all ${
                   form.formState.errors.password ? "border-red-500/50" : ""
                 }`}
               />
@@ -143,7 +167,7 @@ export function RegisterForm() {
               )}
             </div>
             <div className="grid gap-2">
-              <Label htmlFor="confirmPassword" className="text-[10px] tracking-[0.2em] uppercase text-white/70">
+              <Label htmlFor="confirmPassword" className="text-[10px] tracking-[0.2em] uppercase text-foreground transition-colors duration-500/70">
                 Confirm Password
               </Label>
               <Input
@@ -155,7 +179,7 @@ export function RegisterForm() {
                 autoCorrect="off"
                 disabled={isLoading}
                 {...form.register("confirmPassword")}
-                className={`bg-zinc-950/80 border-white/15 focus-visible:ring-amber-300/30 focus-visible:border-amber-300/60 text-white placeholder:text-white/20 h-11 text-xs rounded-none transition-all ${
+                className={`bg-background transition-colors duration-500/80 border-border focus-visible:ring-primary/30 focus-visible:border-primary/60 text-foreground transition-colors duration-500 placeholder:text-foreground transition-colors duration-500/20 h-11 text-xs rounded-none transition-all ${
                   form.formState.errors.confirmPassword ? "border-red-500/50" : ""
                 }`}
               />
@@ -168,32 +192,32 @@ export function RegisterForm() {
             <Button
               type="submit"
               disabled={isLoading}
-              className="w-full h-12 border border-amber-300/40 bg-amber-300/10 text-amber-100 hover:bg-amber-300/20 text-[11px] tracking-[0.3em] uppercase transition-all duration-300 rounded-none shadow-none mt-2"
+              className="w-full h-12 border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 text-[11px] tracking-[0.3em] uppercase transition-all duration-300 rounded-none shadow-none mt-2"
             >
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin text-amber-200" />}
+              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin text-primary" />}
               Create Account
             </Button>
           </div>
         </form>
       </div>
 
-      <p className="px-8 text-center text-xs text-white/50 font-light">
+      <p className="px-8 text-center text-xs text-foreground transition-colors duration-500/50 font-light">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="text-amber-200/90 hover:text-amber-100 transition-colors uppercase text-[10px] tracking-wider"
+          className="text-primary/90 hover:text-primary transition-colors uppercase text-[10px] tracking-wider"
         >
           Sign In
         </Link>
       </p>
 
-      <p className="px-8 text-center text-[9px] text-white/30 font-light leading-relaxed">
+      <p className="px-8 text-center text-[9px] text-foreground transition-colors duration-500/30 font-light leading-relaxed">
         By continuing, you agree to our{" "}
-        <Link href="/terms" className="hover:text-white/60 transition-colors">
+        <Link href="/terms" className="hover:text-foreground transition-colors duration-500/60 transition-colors">
           Terms of Service
         </Link>{" "}
         and{" "}
-        <Link href="/privacy" className="hover:text-white/60 transition-colors">
+        <Link href="/privacy" className="hover:text-foreground transition-colors duration-500/60 transition-colors">
           Privacy Policy
         </Link>
         .

@@ -9,9 +9,12 @@ interface CustomerStore {
   setSearchOpen: (v: boolean) => void;
 
   // Compare list (max 3)
+  compareDrawerOpen: boolean;
+  setCompareDrawerOpen: (v: boolean) => void;
   compare: string[];
   toggleCompare: (id: string) => void;
   removeCompare: (id: string) => void;
+  setCompare: (ids: string[]) => void;
 
   // Wishlist
   wishlist: string[];
@@ -26,6 +29,8 @@ export const useCustomerStore = create<CustomerStore>()(
       setSearchOpen: (v) => set({ searchOpen: v }),
 
       // Compare
+      compareDrawerOpen: false,
+      setCompareDrawerOpen: (v) => set({ compareDrawerOpen: v }),
       compare: [],
       toggleCompare: (id) =>
         set((s) => ({
@@ -37,6 +42,7 @@ export const useCustomerStore = create<CustomerStore>()(
         })),
       removeCompare: (id) =>
         set((s) => ({ compare: s.compare.filter((x) => x !== id) })),
+      setCompare: (ids) => set({ compare: ids }),
 
       // Wishlist
       wishlist: [],

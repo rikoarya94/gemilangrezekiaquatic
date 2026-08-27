@@ -58,7 +58,7 @@ export const getBreederColumns = (onDelete: (id: string) => void): ColumnDef<Bre
     accessorKey: "name",
     header: "Name",
     cell: ({ row }) => (
-      <span className="font-medium text-zinc-900 dark:text-zinc-100">
+      <span className="font-medium text-zinc-900 dark:text-foreground transition-colors duration-500">
         {row.original.name}
       </span>
     ),
@@ -89,7 +89,7 @@ export const getBreederColumns = (onDelete: (id: string) => void): ColumnDef<Bre
   },
   {
     accessorKey: "_count.products",
-    header: "Products Count",
+    header: "Categories Count",
     cell: ({ row }) => row.original._count?.products ?? 0,
   },
   {

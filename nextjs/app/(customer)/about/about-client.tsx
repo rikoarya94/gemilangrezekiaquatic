@@ -1,188 +1,256 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, Gem, ShieldCheck, Heart, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { useRef } from "react";
 
 const spring = { type: "spring" as const, mass: 1, stiffness: 50, damping: 20 };
 
-const HERO = "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&q=80&w=2000";
-const SPLIT = "https://www.garnelio.de/media/image/64/52/2c/IMG-8399Z.jpg";
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { ...spring, delay: i * 0.1 },
+  }),
+};
 
-const milestones = [
-  { year: "2017", title: "Private Collector Origins", body: "Founded as a private collector studio sourcing rare Indonesian Arowana bloodlines for a closed circle of enthusiasts." },
-  { year: "2019", title: "First DNA Certified Imports", body: "Introduced microchip-verified provenance and pathogen quarantine as standard practice for every specimen." },
-  { year: "2021", title: "Luxury Ecosystem Expansion", body: "Launched bespoke aquascape architecture for penthouses, galleries, and private estates across Southeast Asia." },
-  { year: "2024", title: "Elite Collector Concierge", body: "Opened the Concierge wing — a discreet acquisition, care, and curation service for our most decorated collectors." },
-  { year: "2026", title: "Gemilang Rezeki Digital Vault", body: "Unveiled the digital flagship: a cinematic collector institution for living aquatic masterpieces." },
+const differenceCards = [
+  { icon: Gem, title: "Museum-Grade Selection", text: "Only exceptional specimens become part of our collection." },
+  { icon: Heart, title: "Collector Concierge", text: "Private guidance before, during, and after acquisition." },
+  { icon: ShieldCheck, title: "Ethical Curation", text: "Health, genetics, and provenance before beauty." },
+  { icon: Sparkles, title: "Architectural Integration", text: "Creating living masterpieces that become part of extraordinary spaces." },
 ];
 
-const team = [
-  { name: "M. Ardyansyah", role: "Founder & Collector Director", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=900" },
-  { name: "K. Wijaya", role: "Ecosystem Specialist", photo: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=900" },
-  { name: "Dr. R. Halim", role: "Rare Specimen Curator", photo: "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&q=80&w=900" },
-  { name: "S. Pranata", role: "Concierge Manager", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=900" },
+const gallery = [
+  { title: "Super Red Arowana", src: "/heritage/gallery_arowana.png" },
+  { title: "Champion Ranchu", src: "/heritage/gallery_ranchu.png" },
+  { title: "Elite Freshwater Stingray", src: "/heritage/gallery_stingray.png" },
+  { title: "Exhibition Grade Discus", src: "/heritage/gallery_discus.png" },
+  { title: "Champion Nishikigoi", src: "/heritage/gallery_nishikigoi.png" },
+  { title: "Premium Betta", src: "/heritage/gallery_betta.png" },
 ];
 
 export function AboutClient() {
-  const bg = "bg-black text-white";
-  const label = "text-amber-200/80";
-  const muted = "text-white/55";
-  const border = "border-white/8";
-  const surface = "bg-white/2";
-  const lineCol = "bg-white/10";
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
 
   return (
-    <main className={`${bg} min-h-screen pt-20 transition-colors duration-700`}>
-      {/* Hero */}
-      <section className="relative h-[90vh] min-h-150 overflow-hidden flex items-end">
-        <img src={HERO} alt="Heritage" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-linear-to-t from-black via-black/60 to-black/20" />
-        {/* floating particles */}
-        <div className="absolute inset-0 pointer-events-none">
-          {Array.from({ length: 20 }).map((_, i) => (
-            <motion.span
-              key={i}
-              className="absolute w-1 h-1 rounded-full bg-amber-200/40"
-              style={{ left: `${(i * 53) % 100}%`, top: `${(i * 37) % 100}%` }}
-              animate={{ y: [-20, 20, -20], opacity: [0.2, 0.6, 0.2] }}
-              transition={{ duration: 8 + (i % 5), repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
-            />
-          ))}
-        </div>
-        <div className="relative max-w-375 mx-auto px-6 md:px-12 pb-24 flex flex-col gap-6 text-white">
+    <main ref={containerRef} className="bg-[#F8F6F2] text-[#1A1918] min-h-screen font-sans selection:bg-[#A9844A]/20">
+
+      {/* 1. HERO */}
+      <section className="relative h-[90vh] w-full flex flex-col justify-end px-6 md:px-12 pb-24 overflow-hidden">
+        <motion.img
+          style={{ y }}
+          src="/about/hero.png"
+          alt="Luxury Aquatic Gallery"
+          className="absolute inset-0 w-full h-[120%] object-cover opacity-90"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#F8F6F2] via-[#F8F6F2]/30 to-transparent" />
+
+        <div className="relative z-10 max-w-7xl mx-auto w-full flex flex-col md:flex-row md:items-end justify-between gap-12">
+          <div className="max-w-3xl">
+            <motion.h1
+              custom={0} initial="hidden" animate="visible" variants={fadeUp}
+              className="font-display text-5xl md:text-7xl lg:text-[6rem] leading-[1.05] tracking-tight text-[#1A1918] mb-8"
+            >
+              Beyond Ornamental Fish.<br />
+              <span className="text-[#A9844A]">We Curate Living Masterpieces.</span>
+            </motion.h1>
+            <motion.p
+              custom={1} initial="hidden" animate="visible" variants={fadeUp}
+              className="text-[#5A5753] font-light text-lg md:text-xl leading-relaxed max-w-xl"
+            >
+              Gemilang Rezeki Aquatic exists to preserve extraordinary bloodlines, curate collector-grade specimens, and create timeless aquatic experiences where nature, craftsmanship, and architecture become one.
+            </motion.p>
+          </div>
+
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={spring}
-            className="flex items-center gap-3"
+            custom={2} initial="hidden" animate="visible" variants={fadeUp}
+            className="hidden md:flex flex-col items-center gap-4 text-[#A9844A]"
           >
-            <span className="w-8 h-px bg-amber-300/60" />
-            <span className="text-[10px] tracking-[0.35em] uppercase text-amber-200/80">Our Heritage</span>
+            <span className="text-[9px] tracking-[0.3em] uppercase rotate-90 translate-y-8">Scroll</span>
+            <ArrowDown strokeWidth={1} size={16} className="mt-12 animate-bounce" />
           </motion.div>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...spring, delay: 0.1 }}
-            className="font-display text-5xl md:text-7xl font-light leading-[1.02] tracking-tight max-w-4xl"
-          >
-            The Heritage of <em className="text-amber-200/90 not-italic">Gemilang Rezeki Aquatic</em>.
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...spring, delay: 0.2 }}
-            className="max-w-2xl text-base md:text-lg leading-[1.8] font-light text-white/70"
-          >
-            A private aquatic institution built from obsession, rarity, and living masterpieces.
-          </motion.p>
         </div>
       </section>
 
-      {/* Brand story split */}
-      <section className="py-32 md:py-40">
-        <div className="max-w-375 mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
-          <div className="flex flex-col gap-10">
-            <div className="flex items-center gap-3">
-              <span className={`w-8 h-px bg-amber-300/40`} />
-              <span className={`text-[10px] tracking-[0.35em] uppercase ${label}`}>Mission · Vision</span>
-            </div>
-            <div className="flex flex-col gap-3">
-              <span className={`text-[10px] tracking-[0.3em] uppercase ${muted}`}>Mission</span>
-              <p className="font-display text-2xl md:text-3xl font-light leading-[1.3]">
-                To curate living aquatic masterpieces for elite collectors and architectural spaces.
+      {/* 2. OUR PHILOSOPHY */}
+      <section className="py-32 px-6 md:px-12 bg-white border-b border-[#D8D2C4]/50">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ ...spring, duration: 1.5 }}
+          >
+            <span className="text-[10px] tracking-[0.3em] uppercase text-[#A9844A] mb-6 block font-semibold">Our Philosophy</span>
+            <h2 className="font-display text-4xl md:text-6xl text-[#1A1918] mb-10 leading-[1.1]">Luxury is never created overnight.</h2>
+            <div className="space-y-6 text-[#5A5753] font-light leading-relaxed text-lg">
+              <p>
+                Every specimen represents years of selective breeding, uncompromising standards, and a commitment to preserving nature's finest living masterpieces.
               </p>
             </div>
-            <div className={`h-px w-24 ${lineCol}`} />
-            <div className="flex flex-col gap-3">
-              <span className={`text-[10px] tracking-[0.3em] uppercase ${muted}`}>Vision</span>
-              <p className="font-display text-2xl md:text-3xl font-light leading-[1.3]">
-                To become Southeast Asia's most prestigious luxury aquatic collector institution.
-              </p>
-            </div>
-          </div>
-          <div className={`relative aspect-4/5 overflow-hidden border ${border}`}>
-            <img src={SPLIT} alt="Atelier" className="absolute inset-0 w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
-          </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="relative aspect-[4/5] lg:aspect-square overflow-hidden border border-[#D8D2C4]"
+          >
+            <img src="/about/philosophy.png" alt="Premium Collector" className="absolute inset-0 w-full h-full object-cover" />
+          </motion.div>
         </div>
       </section>
 
-      {/* Timeline */}
-      <section className={`py-32 border-t ${border}`}>
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <div className="flex flex-col gap-6 mb-20">
-            <div className="flex items-center gap-3">
-              <span className={`w-8 h-px bg-amber-300/40`} />
-              <span className={`text-[10px] tracking-[0.35em] uppercase ${label}`}>Milestones</span>
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl font-light leading-[1.05] tracking-tight">
-              A decade of <em className="text-amber-200/90 not-italic">quiet obsession</em>.
-            </h2>
+      {/* 3. OUR DIFFERENCE */}
+      <section className="py-32 px-6 md:px-12 bg-[#F8F6F2]">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col items-center text-center mb-24">
+            <span className="text-[10px] tracking-[0.3em] uppercase text-[#A9844A] mb-6 block font-semibold">The Standard</span>
+            <h2 className="font-display text-4xl md:text-6xl text-[#1A1918] mb-6">Our Difference</h2>
+            <div className="w-12 h-px bg-[#A9844A]" />
           </div>
-          <div className="relative">
-            <div className={`absolute left-4 md:left-1/2 top-0 bottom-0 w-px ${lineCol}`} />
-            <div className="flex flex-col gap-16">
-              {milestones.map((m, i) => (
-                <motion.div
-                  key={m.year}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ ...spring, delay: i * 0.05 }}
-                  className={`relative flex flex-col md:flex-row md:items-center gap-6 md:gap-12 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}
-                >
-                  <div className={`absolute left-4 md:left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_12px_currentColor]`} />
-                  <div className="md:w-1/2 md:text-right pl-10 md:pl-0 md:pr-12">
-                    <span className={`text-[10px] tracking-[0.35em] uppercase ${label}`}>{m.year}</span>
-                    <h3 className="mt-2 font-display text-2xl font-light leading-tight">{m.title}</h3>
-                  </div>
-                  <div className={`md:w-1/2 pl-10 md:pl-12 text-sm leading-[1.8] font-light ${muted}`}>
-                    {m.body}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Team */}
-      <section className={`py-32 border-t ${border}`}>
-        <div className="max-w-375 mx-auto px-6 md:px-12">
-          <div className="flex flex-col gap-6 mb-16">
-            <div className="flex items-center gap-3">
-              <span className={`w-8 h-px bg-amber-300/40`} />
-              <span className={`text-[10px] tracking-[0.35em] uppercase ${label}`}>The Atelier</span>
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl font-light leading-[1.05] tracking-tight">
-              Meet The Curators.
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {team.map((p, i) => (
+          <div className="grid md:grid-cols-2 gap-8">
+            {differenceCards.map((val, i) => (
               <motion.div
-                key={p.name}
-                initial={{ opacity: 0, y: 30 }}
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ ...spring, delay: i * 0.08 }}
-                className={`group flex flex-col gap-5 p-5 border ${border} ${surface} backdrop-blur-xl transition-all duration-700 hover:-translate-y-1`}
+                transition={{ ...spring, delay: i * 0.1 }}
+                className="bg-white p-10 md:p-14 border border-[#D8D2C4]/50 flex flex-col items-start gap-8 hover:shadow-xl hover:shadow-black/5 transition-shadow duration-500"
               >
-                <div className={`relative aspect-4/5 overflow-hidden border ${border}`}>
-                  <img
-                    src={p.photo}
-                    alt={p.name}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-1400 ease-out group-hover:scale-[1.05]"
-                  />
+                <div className="shrink-0 w-16 h-16 rounded-full border border-[#A9844A]/30 flex items-center justify-center bg-[#F8F6F2]">
+                  <val.icon strokeWidth={1.5} size={24} className="text-[#A9844A]" />
                 </div>
-                <div className="flex flex-col gap-1">
-                  <h3 className="font-display text-lg font-light">{p.name}</h3>
-                  <span className={`text-[10px] tracking-[0.3em] uppercase ${muted}`}>{p.role}</span>
+                <div>
+                  <h3 className="font-display text-2xl text-[#1A1918] mb-4">{val.title}</h3>
+                  <p className="text-[#5A5753] font-light leading-relaxed">{val.text}</p>
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* 4. OUR VISION */}
+      <section className="py-40 px-6 md:px-12 bg-white flex flex-col items-center justify-center text-center border-y border-[#D8D2C4]/50">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={spring}
+          className="max-w-5xl mx-auto"
+        >
+          <span className="text-[10px] tracking-[0.3em] uppercase text-[#A9844A] mb-8 block font-semibold">Our Vision</span>
+          <blockquote className="font-display text-4xl md:text-6xl text-[#A9844A] italic leading-tight">
+            "We aspire to become Southeast Asia's most prestigious destination for luxury ornamental fish and bespoke aquatic experiences."
+          </blockquote>
+        </motion.div>
+      </section>
+
+      {/* 5. LIVING MASTERPIECES */}
+      <section className="py-32 px-6 md:px-12 bg-[#F8F6F2]">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col items-center text-center mb-24">
+            <span className="text-[10px] tracking-[0.3em] uppercase text-[#A9844A] mb-6 block font-semibold">The Collection</span>
+            <h2 className="font-display text-4xl md:text-6xl text-[#1A1918] mb-6">Living Masterpieces</h2>
+            <div className="w-12 h-px bg-[#A9844A]" />
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {gallery.map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ ...spring, delay: i * 0.1 }}
+                className="group relative aspect-square overflow-hidden bg-white border border-[#D8D2C4]"
+              >
+                <img src={item.src} alt={item.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[2s] ease-out group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-6 left-6 right-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                  <span className="font-display text-xl text-white">{item.title}</span>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. OUR COMMITMENT (BY THE NUMBERS) */}
+      <section className="py-32 px-6 md:px-12 bg-white border-y border-[#D8D2C4]/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ ...spring, delay: 0.1 }}
+              className="flex flex-col items-center text-center p-8 bg-[#F8F6F2] border border-[#D8D2C4]"
+            >
+              <span className="font-display text-4xl lg:text-5xl text-[#A9844A] mb-4">12+</span>
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#5A5753]">Years of Experience</span>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ ...spring, delay: 0.2 }}
+              className="flex flex-col items-center text-center p-8 bg-[#F8F6F2] border border-[#D8D2C4]"
+            >
+              <span className="font-display text-4xl lg:text-5xl text-[#A9844A] mb-4">500+</span>
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#5A5753]">Curated Premium Specimens</span>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ ...spring, delay: 0.3 }}
+              className="flex flex-col items-center text-center p-8 bg-[#F8F6F2] border border-[#D8D2C4]"
+            >
+              <span className="font-display text-4xl lg:text-5xl text-[#A9844A] mb-4">98%</span>
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#5A5753]">Collector Satisfaction</span>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ ...spring, delay: 0.4 }}
+              className="flex flex-col items-center text-center p-8 bg-[#F8F6F2] border border-[#D8D2C4]"
+            >
+              <span className="font-display text-4xl lg:text-5xl text-[#A9844A] mb-4">18</span>
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#5A5753]">Exclusive Bloodlines</span>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. FOOTER CTA */}
+      <section className="py-40 px-6 md:px-12 bg-[#F8F6F2] text-center border-t border-[#D8D2C4]">
+        <div className="max-w-3xl mx-auto flex flex-col items-center">
+          <div className="w-12 h-px bg-[#A9844A] mb-12" />
+          <h2 className="font-display text-5xl md:text-6xl text-[#1A1918] mb-8 leading-[1.1]">Begin Your Journey with Living Masterpieces</h2>
+          <p className="text-[#5A5753] font-light text-lg mb-12">
+            Whether you seek a collector-grade specimen or a bespoke aquatic gallery, our concierge is ready to assist.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-6 w-full sm:w-auto">
+            <Link href="/products" className="group h-14 px-10 flex items-center justify-center gap-3 bg-[#A9844A] text-white text-[11px] tracking-[0.2em] uppercase hover:bg-[#8F6D3B] transition-all duration-500 w-full sm:w-auto">
+              Explore Collection
+            </Link>
+            <Link href="/atelier" className="group h-14 px-10 flex items-center justify-center gap-3 border border-[#A9844A] text-[#A9844A] text-[11px] tracking-[0.2em] uppercase hover:bg-[#A9844A] hover:text-[#A9844A] bg-transparent transition-all duration-500 w-full sm:w-auto">
+              Speak With Our Concierge
+            </Link>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }

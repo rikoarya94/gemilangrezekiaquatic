@@ -30,7 +30,7 @@ export const getBloodlines = async (params?: GetBloodlinesParams) => {
         where,
         include: {
           _count: {
-            select: { fishes: true }
+            select: { products: true }
           }
         },
         orderBy: {
@@ -139,7 +139,7 @@ export const deleteBloodline = async (id: string) => {
       where: { id },
       include: {
         _count: {
-          select: { fishes: true }
+          select: { products: true }
         }
       }
     })
@@ -148,8 +148,8 @@ export const deleteBloodline = async (id: string) => {
       return { error: "Bloodline not found!" }
     }
 
-    if (bloodline._count.fishes > 0) {
-      return { error: "Cannot delete bloodline with associated fishes!" }
+    if (bloodline._count.products > 0) {
+      return { error: "Cannot delete bloodline with associated products!" }
     }
 
     await prisma.bloodline.delete({

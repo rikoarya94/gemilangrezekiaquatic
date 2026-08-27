@@ -46,15 +46,15 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
   }, [articles, searchQuery, selectedCategory, selectedTag]);
 
   return (
-    <main className="bg-black text-white min-h-screen pt-32 pb-32">
+    <main className="bg-background text-foreground min-h-screen pt-32 pb-32">
       <div className="max-w-375 mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 lg:gap-16">
           {/* Sidebar */}
           <aside className="lg:col-span-1 flex flex-col gap-12">
             <div className="flex flex-col gap-3">
-              <span className="text-[10px] tracking-[0.35em] uppercase text-amber-200/80">Search</span>
-              <div className="relative flex items-center gap-3 px-4 h-12 rounded-full border border-white/6 bg-white/2 backdrop-blur-xl focus-within:border-amber-300/50 transition-all duration-500">
-                <Search size={14} strokeWidth={1.2} className="text-white/55" />
+              <span className="text-[10px] tracking-[0.35em] uppercase text-primary/80">Search</span>
+              <div className="relative flex items-center gap-3 px-4 h-12 rounded-full border border-border bg-white/2 backdrop-blur-xl focus-within:border-primary/50 transition-all duration-500">
+                <Search size={14} strokeWidth={1.2} className="text-foreground/55" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -66,7 +66,7 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
             </div>
 
             <div className="flex flex-col gap-4">
-              <span className="text-[10px] tracking-[0.35em] uppercase text-amber-200/80">Categories</span>
+              <span className="text-[10px] tracking-[0.35em] uppercase text-primary/80">Categories</span>
               <div className="flex flex-wrap gap-2">
                 {categories.map((c) => {
                   const active = (c === "All" && !selectedCategory) || selectedCategory === c;
@@ -76,8 +76,8 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
                       onClick={() => setSelectedCategory(c === "All" ? null : c)}
                       className={`px-4 h-8 text-[10px] tracking-[0.25em] uppercase rounded-full border transition-all duration-500 ${
                         active
-                          ? "border-amber-300/70 text-amber-100 bg-amber-300/6"
-                          : "border-white/10 text-white/70 hover:border-amber-300/40"
+                          ? "border-primary/70 text-primary bg-primary/6"
+                          : "border-border text-muted-foreground hover:border-primary/40"
                       }`}
                     >
                       {c}
@@ -89,7 +89,7 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
 
             {tags.length > 0 && (
               <div className="flex flex-col gap-4">
-                <span className="text-[10px] tracking-[0.35em] uppercase text-amber-200/80">Tags</span>
+                <span className="text-[10px] tracking-[0.35em] uppercase text-primary/80">Tags</span>
                 <div className="flex flex-wrap gap-2">
                   {tags.map((t) => {
                     const active = selectedTag === t;
@@ -99,8 +99,8 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
                         onClick={() => setSelectedTag(active ? null : t)}
                         className={`px-3 h-7 text-[10px] tracking-[0.2em] rounded-full border transition-all duration-500 ${
                           active
-                            ? "border-amber-300/70 text-amber-100 bg-amber-300/6"
-                            : "border-white/10 text-white/70 hover:border-amber-300/40"
+                            ? "border-primary/70 text-primary bg-primary/6"
+                            : "border-border text-muted-foreground hover:border-primary/40"
                         }`}
                       >
                         #{t}
@@ -116,15 +116,15 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
           <section className="lg:col-span-3 flex flex-col gap-16">
             <header className="flex flex-col gap-6">
               <div className="flex items-center gap-3">
-                <span className="w-8 h-px bg-amber-300/40" />
-                <span className="text-[10px] tracking-[0.35em] uppercase text-amber-200/80">
+                <span className="w-8 h-px bg-primary/40" />
+                <span className="text-[10px] tracking-[0.35em] uppercase text-primary/80">
                   Collector Insights
                 </span>
               </div>
               <h1 className="font-display text-4xl md:text-6xl font-light leading-[1.05] tracking-tight">
-                Luxury Aquatic <em className="text-amber-200/90 not-italic">Blog</em>.
+                Luxury Aquatic <em className="text-primary/90 not-italic">Blog</em>.
               </h1>
-              <p className="max-w-2xl text-base md:text-lg leading-[1.8] font-light text-white/55">
+              <p className="max-w-2xl text-base md:text-lg leading-[1.8] font-light text-foreground/55">
                 Stories, rare specimen knowledge, ecosystem mastery, and collector perspectives — curated from the atelier.
               </p>
             </header>
@@ -139,7 +139,7 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
                   transition={{ ...spring, delay: i * 0.08 }}
                   className="group flex flex-col gap-6"
                 >
-                  <Link href={`/article/${b.slug}`} className="relative aspect-4/3 overflow-hidden border border-white/6">
+                  <Link href={`/article/${b.slug}`} className="relative aspect-4/3 overflow-hidden border border-border">
                     {b.imageUrl ? (
                       <img
                         src={b.imageUrl}
@@ -153,18 +153,18 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
                   </Link>
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-4">
-                      <span className="text-[9px] tracking-[0.3em] uppercase text-amber-200/80">{b.category}</span>
-                      <span className="text-[9px] tracking-[0.3em] uppercase text-white/55">{b.date}</span>
+                      <span className="text-[9px] tracking-[0.3em] uppercase text-primary/80">{b.category}</span>
+                      <span className="text-[9px] tracking-[0.3em] uppercase text-foreground/55">{b.date}</span>
                     </div>
                     <Link href={`/article/${b.slug}`}>
                       <h2 className="font-display text-2xl md:text-[26px] font-light leading-snug group-hover:opacity-80 transition-opacity duration-500">
                         {b.title}
                       </h2>
                     </Link>
-                    <p className="text-sm leading-[1.8] font-light text-white/55 line-clamp-3">{b.excerpt}</p>
+                    <p className="text-sm leading-[1.8] font-light text-foreground/55 line-clamp-3">{b.excerpt}</p>
                     <Link
                       href={`/article/${b.slug}`}
-                      className="mt-2 inline-flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase text-amber-200/80 group/link"
+                      className="mt-2 inline-flex items-center gap-2 text-[10px] tracking-[0.3em] uppercase text-primary/80 group/link"
                     >
                       Read Article
                       <ArrowUpRight
@@ -178,8 +178,8 @@ export function BlogClient({ articles }: { articles: BlogArticle[] }) {
               ))}
 
               {filteredBlogs.length === 0 && (
-                <div className="col-span-2 py-20 text-center border border-white/5">
-                  <p className="text-white/55 font-light">No articles found matching your criteria.</p>
+                <div className="col-span-2 py-20 text-center border border-border">
+                  <p className="text-foreground/55 font-light">No articles found matching your criteria.</p>
                 </div>
               )}
             </div>

@@ -24,7 +24,7 @@ export function CartBadge({ initialCount }: { initialCount: number }) {
     <Link href="/cart" className="relative hover:text-blue-600 flex items-center">
       <ShoppingCart className="w-6 h-6" />
       {mounted && displayCount > 0 && (
-        <span className="absolute -top-2 -right-3 bg-red-500 text-white text-[10px] rounded-full w-5 h-5 flex items-center justify-center font-bold shadow-sm">
+        <span className="absolute -top-2 -right-3 bg-red-500 text-foreground text-[10px] rounded-full w-5 h-5 flex items-center justify-center font-bold shadow-sm">
           {displayCount}
         </span>
       )}

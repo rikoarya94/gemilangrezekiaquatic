@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { Navbar } from "@/components/customer/Navbar";
 import { Footer } from "@/components/customer/Footer";
 import { SearchModal } from "@/components/customer/SearchModal";
-import { CompareBar } from "@/components/customer/CompareBar";
+import { CompareDrawer } from "@/components/customer/CompareDrawer";
 
 export default async function UserLayout({
   children,
@@ -34,7 +34,7 @@ export default async function UserLayout({
       <main className="flex-1 pt-20">{children}</main>
       <Footer />
       <SearchModal />
-      <CompareBar />
+      <CompareDrawer />
     </div>
   );
 }

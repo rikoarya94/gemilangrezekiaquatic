@@ -46,25 +46,25 @@ export function ProductForm({ initialData, breeders }: ProductFormProps) {
     resolver: zodResolver(ProductSchema) as any /* eslint-disable-line @typescript-eslint/no-explicit-any */,
     defaultValues: initialData
       ? {
-          name: initialData.name,
-          slug: initialData.slug,
-          breederId: initialData.breederId || "",
-          description: initialData.description || "",
-          scientificName: initialData.scientificName || "",
-          origin: initialData.origin || "",
-          featured: initialData.featured ?? false,
-          published: initialData.published ?? false,
-        }
+        name: initialData.name,
+        slug: initialData.slug,
+        breederId: initialData.breederId || "",
+        description: initialData.description || "",
+        scientificName: initialData.scientificName || "",
+        origin: initialData.origin || "",
+        featured: initialData.featured ?? false,
+        published: initialData.published ?? false,
+      }
       : {
-          name: "",
-          slug: "",
-          breederId: "",
-          description: "",
-          scientificName: "",
-          origin: "",
-          featured: false,
-          published: false,
-        },
+        name: "",
+        slug: "",
+        breederId: "",
+        description: "",
+        scientificName: "",
+        origin: "",
+        featured: false,
+        published: false,
+      },
   })
 
   const mutation = useMutation({
@@ -118,10 +118,10 @@ export function ProductForm({ initialData, breeders }: ProductFormProps) {
             <FormItem>
               <FormLabel>Slug</FormLabel>
               <FormControl>
-                <SlugInput 
-                  placeholder="dainichi-showa-super" 
+                <SlugInput
+                  placeholder="dainichi-showa-super"
                   sourceName="name"
-                  {...field} 
+                  {...field}
                 />
               </FormControl>
               <FormDescription>
@@ -131,7 +131,7 @@ export function ProductForm({ initialData, breeders }: ProductFormProps) {
             </FormItem>
           )}
         />
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <FormField
             control={form.control}
@@ -139,8 +139,8 @@ export function ProductForm({ initialData, breeders }: ProductFormProps) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Breeder (Optional)</FormLabel>
-                <Select 
-                  onValueChange={field.onChange} 
+                <Select
+                  onValueChange={field.onChange}
                   value={field.value || ""}
                   defaultValue={field.value || ""}
                 >
@@ -201,11 +201,11 @@ export function ProductForm({ initialData, breeders }: ProductFormProps) {
             <FormItem>
               <FormLabel>Description</FormLabel>
               <FormControl>
-                <Textarea 
-                  placeholder="Write product specifications and details..." 
-                  rows={6} 
-                  {...field} 
-                  value={field.value || ""} 
+                <Textarea
+                  placeholder="Write product specifications and details..."
+                  rows={6}
+                  {...field}
+                  value={field.value || ""}
                 />
               </FormControl>
               <FormMessage />

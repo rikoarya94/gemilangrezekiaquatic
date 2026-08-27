@@ -37,10 +37,10 @@ export interface Product {
 export const getProductColumns = (onDelete: (id: string) => void): ColumnDef<Product, unknown>[] => [
   {
     accessorKey: "name",
-    header: "Product Name",
+    header: "Category Name",
     cell: ({ row }) => (
       <div className="flex flex-col">
-        <span className="font-medium text-zinc-900 dark:text-zinc-100">
+        <span className="font-medium text-zinc-900 dark:text-foreground transition-colors duration-500">
           {row.original.name}
         </span>
         {row.original.scientificName && (

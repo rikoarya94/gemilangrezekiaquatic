@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
         { code: { contains: q } },
         { product: { name: { contains: q } } },
         { product: { scientificName: { contains: q } } },
-        { bloodline: { name: { contains: q } } },
+        { product: { bloodline: { name: { contains: q } } } },
       ],
     },
     take: 6,

@@ -65,7 +65,7 @@ export function Logo({
       {withText && (
         <span 
           className={cn(
-            variant === "color" ? "text-foreground" : "text-white",
+            variant === "color" ? "text-foreground" : "text-foreground transition-colors duration-500",
             currentSize?.text
           )}
           style={!isPresetSize ? { fontSize: typeof size === 'number' ? size * 0.6 : undefined } : undefined}

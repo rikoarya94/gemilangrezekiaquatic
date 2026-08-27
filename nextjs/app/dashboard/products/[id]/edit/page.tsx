@@ -10,8 +10,8 @@ interface EditProductPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Edit Product",
-  description: "Update product specifications, breeder, and status",
+  title: "Edit Category",
+  description: "Update category specifications, breeder, and status",
 }
 
 export default async function EditProductPage({ params }: EditProductPageProps) {
@@ -40,7 +40,7 @@ export default async function EditProductPage({ params }: EditProductPageProps) 
   return (
     <div className="flex flex-1 flex-col gap-4 py-4 md:gap-6 md:py-6">
       <div className="px-4 lg:px-6">
-        <h1 className="text-2xl font-bold tracking-tight">Edit Product</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Edit Category</h1>
         <p className="text-muted-foreground">
           Modify the specifications, breeder, and status of this catalog item.
         </p>

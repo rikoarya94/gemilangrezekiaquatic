@@ -17,7 +17,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
-import {LayoutDashboardIcon, ListIcon, Settings2Icon, FileTextIcon, UsersIcon, ShoppingBagIcon } from "lucide-react"
+import {LayoutDashboardIcon, ListIcon, Settings2Icon, FileTextIcon, UsersIcon, ShoppingBagIcon, Building2Icon, DnaIcon, TagsIcon, FishIcon } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { useSession } from "next-auth/react"
 
@@ -35,11 +35,6 @@ const data = {
           title: "Dashboard",
           url: "/dashboard",
           icon: <LayoutDashboardIcon />,
-        },
-        {
-          title: "Add Menu",
-          url: "#",
-          icon: <ListIcon />,
         },
       ],
     },
@@ -64,22 +59,22 @@ const data = {
         {
           title: "Breeders",
           url: "/dashboard/breeders",
-          icon: <ShoppingBagIcon />,
+          icon: <Building2Icon />,
         },
         {
           title: "Bloodlines",
           url: "/dashboard/bloodlines",
-          icon: <ListIcon />,
+          icon: <DnaIcon />,
         },
         {
-          title: "Products",
+          title: "Categories",
           url: "/dashboard/products",
-          icon: <ShoppingBagIcon />,
+          icon: <TagsIcon />,
         },
         {
           title: "Fishes",
           url: "/dashboard/fishes",
-          icon: <ListIcon />,
+          icon: <FishIcon />,
         },
       ],
     },
@@ -89,11 +84,6 @@ const data = {
       title: "Settings",
       url: "/dashboard/settings",
       icon: <Settings2Icon />,
-    },
-    {
-      title: "Add Menu",
-      url: "#",
-      icon: <ListIcon />,
     },
   ],
   documents: [],

@@ -149,7 +149,7 @@ export default function FishDetailClient({ fish, userId }: { fish: FishDetailPro
           <button
             onClick={handleAddToCart}
             disabled={fish.stock <= 0 || isPending}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+            className="w-full bg-blue-600 hover:bg-blue-700 text-foreground transition-colors duration-500 font-bold py-3 rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
           >
             {isPending ? "Menambahkan..." : (fish.stock <= 0 ? "Stok Habis" : "Tambah ke Keranjang")}
           </button>

@@ -19,7 +19,7 @@ export async function uploadImage(
   uploadDirName: string = "uploads"
 ): Promise<string> {
   // Jika input bukan format base64 data URL, kembalikan langsung path yang ada
-  if (!base64.startsWith("data:image")) {
+  if (!base64.startsWith("data:")) {
     return base64
   }
 
@@ -49,6 +49,41 @@ export async function uploadImage(
     return `/${uploadDirName}/${fileName}`
   } catch {
     throw new Error("Failed to upload image")
+  }
+}
+
+/**
+ * Uploads a File object (from FormData) to the local filesystem.
+ */
+export async function uploadFile(
+  file: File,
+  userId: string,
+  oldPath?: string | null,
+  uploadDirName: string = "uploads"
+): Promise<string> {
+  try {
+    const buffer = Buffer.from(await file.arrayBuffer());
+    
+    // Extract extension from file name or mime type
+    const originalName = file.name;
+    const extension = originalName.includes(".") ? originalName.split(".").pop() : (file.type.split("/")[1] || "png");
+
+    const fileName = `${userId}-${Date.now()}.${extension}`;
+    const uploadDir = join(process.cwd(), "public", uploadDirName);
+    const filePath = join(uploadDir, fileName);
+
+    if (!existsSync(uploadDir)) {
+      await mkdir(uploadDir, { recursive: true });
+    }
+
+    if (oldPath) {
+      await deleteImage(oldPath);
+    }
+
+    await writeFile(filePath, buffer);
+    return `/${uploadDirName}/${fileName}`;
+  } catch {
+    throw new Error("Failed to upload file");
   }
 }
 

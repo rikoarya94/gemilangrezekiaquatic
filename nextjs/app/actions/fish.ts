@@ -12,10 +12,10 @@ export const getFishes = async () => {
     const fishes = await prisma.fish.findMany({
       include: {
         product: {
-          select: { name: true }
-        },
-        bloodline: {
-          select: { name: true }
+          select: { 
+            name: true,
+            bloodline: { select: { name: true } }
+          }
         },
         images: {
           orderBy: { sortOrder: "asc" }
@@ -36,8 +36,12 @@ export const getFishById = async (id: string) => {
     const fish = await prisma.fish.findUnique({
       where: { id },
       include: {
-        product: true,
-        bloodline: true,
+        product: {
+          include: {
+            bloodline: true,
+            breeder: true
+          }
+        },
         images: {
           orderBy: { sortOrder: "asc" }
         },
@@ -64,9 +68,7 @@ export const createFish = async (values: FishValues) => {
     return { error: "Invalid fields!" }
   }
 
-  const { productId, bloodlineId, code, name, gender, size, age, price, stock, status, featured, description } = validatedFields.data
-
-  const normalizedBloodlineId = bloodlineId === "none_selected" || !bloodlineId ? null : bloodlineId
+  const { productId, code, name, gender, size, age, price, stock, status, featured, description } = validatedFields.data
 
   try {
     const existingCode = await prisma.fish.findUnique({
@@ -79,7 +81,6 @@ export const createFish = async (values: FishValues) => {
     const fish = await prisma.fish.create({
       data: {
         productId,
-        bloodlineId: normalizedBloodlineId,
         code,
         name: name || null,
         gender,
@@ -116,9 +117,7 @@ export const updateFish = async (id: string, values: FishValues) => {
     return { error: "Invalid fields!" }
   }
 
-  const { productId, bloodlineId, code, name, gender, size, age, price, stock, status, featured, description } = validatedFields.data
-
-  const normalizedBloodlineId = bloodlineId === "none_selected" || !bloodlineId ? null : bloodlineId
+  const { productId, code, name, gender, size, age, price, stock, status, featured, description } = validatedFields.data
 
   try {
     const existingCode = await prisma.fish.findUnique({
@@ -132,7 +131,6 @@ export const updateFish = async (id: string, values: FishValues) => {
       where: { id },
       data: {
         productId,
-        bloodlineId: normalizedBloodlineId,
         code,
         name: name || null,
         gender,
@@ -207,6 +205,43 @@ export const addFishImage = async (fishId: string, base64: string, featured: boo
 
   try {
     const imagePath = await uploadImage(base64, session.user.id!, null, "fishes")
+
+    const newImage = await prisma.fishImage.create({
+      data: {
+        fishId,
+        url: imagePath,
+        featured,
+        sortOrder,
+      }
+    })
+
+    revalidatePath(`/dashboard/fishes/${fishId}/edit`)
+    return { success: "Image uploaded successfully!", data: newImage }
+  } catch {
+    return { error: "Failed to upload image!" }
+  }
+}
+
+import { uploadFile } from "@/lib/upload"
+
+export const addFishImageFile = async (formData: FormData) => {
+  const session = await auth()
+
+  if (!session?.user) {
+    return { error: "Unauthorized" }
+  }
+
+  const file = formData.get("file") as File | null
+  const fishId = formData.get("fishId") as string | null
+  const featured = formData.get("featured") === "true"
+  const sortOrder = parseInt((formData.get("sortOrder") as string) || "0", 10)
+
+  if (!file || !fishId) {
+    return { error: "Missing required fields!" }
+  }
+
+  try {
+    const imagePath = await uploadFile(file, session.user.id!, null, "fishes")
 
     const newImage = await prisma.fishImage.create({
       data: {
@@ -315,10 +350,10 @@ export const deleteFishVideo = async (id: string, fishId: string) => {
 }
 
 export const addCertificate = async (
-  fishId: string, 
-  certificateNumber?: string, 
-  issuer?: string, 
-  issueDate?: string, 
+  fishId: string,
+  certificateNumber?: string,
+  issuer?: string,
+  issueDate?: string,
   fileBase64?: string
 ) => {
   const session = await auth()
@@ -345,7 +380,8 @@ export const addCertificate = async (
 
     revalidatePath(`/dashboard/fishes/${fishId}/edit`)
     return { success: "Certificate added successfully!", data: newCert }
-  } catch {
+  } catch (err) {
+    console.error("[addCertificate] Error:", err)
     return { error: "Failed to add certificate!" }
   }
 }

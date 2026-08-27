@@ -15,6 +15,10 @@ export default auth((req) => {
 
   if (isAuthPage) {
     if (isAuth) {
+      const callbackUrl = req.nextUrl.searchParams.get("callbackUrl");
+      if (callbackUrl) {
+        return Response.redirect(new URL(callbackUrl, req.nextUrl));
+      }
       // Admin diarahkan ke dashboard, Customer diarahkan ke /user
       const redirectUrl = role === "ADMIN" ? "/dashboard" : "/user";
       return Response.redirect(new URL(redirectUrl, req.nextUrl));

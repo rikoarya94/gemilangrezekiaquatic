@@ -23,8 +23,8 @@ export function ThemeToggle() {
       aria-label="Theme"
       className={`relative inline-flex items-center p-[3px] rounded-full border backdrop-blur-xl transition-colors duration-700 ${
         currentTheme === "light"
-          ? "bg-black/[0.04] border-black/10"
-          : "bg-white/[0.04] border-white/10"
+          ? "bg-background/[0.04] border-black/10"
+          : "bg-white/[0.04] border-border"
       }`}
     >
       {items.map(({ id, Icon, label }) => {
@@ -45,7 +45,7 @@ export function ThemeToggle() {
                 className={`absolute inset-0 rounded-full ${
                   id === "light"
                     ? "bg-white shadow-[0_0_18px_-4px_rgba(180,140,80,0.55)]"
-                    : "bg-white/10 shadow-[0_0_18px_-4px_rgba(255,210,140,0.45)] border border-white/15"
+                    : "bg-white/10 shadow-[0_0_18px_-4px_rgba(255,210,140,0.45)] border border-border"
                 }`}
               />
             )}
@@ -55,11 +55,11 @@ export function ThemeToggle() {
               className={`relative z-10 transition-colors duration-500 ${
                 active
                   ? id === "light"
-                    ? "text-amber-800"
-                    : "text-amber-200"
+                    ? "text-primary"
+                    : "text-primary"
                   : currentTheme === "light"
                     ? "text-zinc-500"
-                    : "text-white/45"
+                    : "text-foreground/45"
               }`}
             />
           </button>

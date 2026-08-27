@@ -18,8 +18,7 @@ export async function GET(request: NextRequest) {
       size: true,
       gender: true,
       age: true,
-      product: { select: { name: true, origin: true } },
-      bloodline: { select: { name: true } },
+      product: { select: { name: true, origin: true, bloodline: { select: { name: true } } } },
       images: { where: { featured: true }, take: 1, select: { url: true } },
     },
   });
@@ -33,9 +32,9 @@ export async function GET(request: NextRequest) {
     size: f.size,
     gender: f.gender,
     age: f.age,
-    productName: f.product.name,
-    origin: f.product.origin,
-    bloodline: f.bloodline?.name,
+    productName: f.product?.name || "Unknown",
+    origin: f.product?.origin,
+    bloodline: f.product?.bloodline?.name,
   }));
 
   // Preserve the order of the original IDs

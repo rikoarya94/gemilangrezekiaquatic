@@ -22,7 +22,7 @@ export interface Bloodline {
   description: string | null
   createdAt: Date
   _count: {
-    fishes: number
+    products: number
   }
 }
 
@@ -31,7 +31,7 @@ export const getBloodlineColumns = (onDelete: (id: string) => void): ColumnDef<B
     accessorKey: "name",
     header: "Name",
     cell: ({ row }) => (
-      <span className="font-medium text-zinc-900 dark:text-zinc-100">
+      <span className="font-medium text-zinc-900 dark:text-foreground transition-colors duration-500">
         {row.original.name}
       </span>
     ),
@@ -47,9 +47,9 @@ export const getBloodlineColumns = (onDelete: (id: string) => void): ColumnDef<B
     cell: ({ row }) => row.original.description || "-",
   },
   {
-    accessorKey: "_count.fishes",
-    header: "Fishes Count",
-    cell: ({ row }) => row.original._count?.fishes ?? 0,
+    accessorKey: "_count.products",
+    header: "Products Count",
+    cell: ({ row }) => row.original._count?.products ?? 0,
   },
   {
     id: "actions",

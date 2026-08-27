@@ -22,8 +22,8 @@ export function Spotlight() {
         width: 600,
         height: 600,
         background:
-          "radial-gradient(circle, rgba(220,180,110,0.07) 0%, rgba(220,180,110,0.02) 30%, transparent 60%)",
-        mixBlendMode: "screen",
+          "radial-gradient(circle, rgba(166, 124, 46, 0.15) 0%, rgba(166, 124, 46, 0.05) 30%, transparent 60%)",
+        mixBlendMode: "normal",
       }}
     />
   );

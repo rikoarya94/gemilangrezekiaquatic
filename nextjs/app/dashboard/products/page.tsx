@@ -3,8 +3,8 @@ import { Suspense } from "react"
 import ProductsClient from "./products-client"
 
 export const metadata: Metadata = {
-  title: "Products",
-  description: "Manage your inventory, catalog, and product listings.",
+  title: "Categories",
+  description: "Manage your inventory, catalog, and category listings.",
 }
 
 export default function ProductsPage() {

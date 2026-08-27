@@ -32,9 +32,9 @@ describe('Product Actions', () => {
   it('should get all products', async () => {
     vi.mocked(prisma.product.findMany).mockResolvedValue([{ id: '1', name: 'Test Product' } as Product])
     
-    const result = await getProducts()
-    expect(result).toHaveLength(1)
-    expect(result[0].name).toBe('Test Product')
+    const result = await getProducts({ pageIndex: 0, pageSize: 10 })
+    expect(result.data).toHaveLength(1)
+    expect(result.data[0].name).toBe('Test Product')
   })
 
   it('should create a product', async () => {

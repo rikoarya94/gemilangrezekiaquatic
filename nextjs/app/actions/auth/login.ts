@@ -10,7 +10,7 @@ import { verifyTwoFactorToken } from "@/lib/totp"
 
 import { LoginSchema } from "@/schemas"
 
-export const login = async (values: z.infer<typeof LoginSchema>) => {
+export const login = async (values: z.infer<typeof LoginSchema>, callbackUrl?: string | null) => {
   const validatedFields = LoginSchema.safeParse(values)
 
   if (!validatedFields.success) {
@@ -69,7 +69,7 @@ export const login = async (values: z.infer<typeof LoginSchema>) => {
     const result = await signIn("credentials", {
       email,
       password,
-      redirectTo: "/dashboard",
+      redirectTo: callbackUrl || "/dashboard",
       redirect: false,
     })
 
@@ -77,7 +77,7 @@ export const login = async (values: z.infer<typeof LoginSchema>) => {
       return { error: "Invalid credentials!" }
     }
 
-    return { success: "Logged in!" }
+    return { success: "Logged in!", role: existingUser.role }
   } catch (error) {
     if (error instanceof AuthError) {
       switch (error.type) {

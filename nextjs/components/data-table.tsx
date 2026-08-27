@@ -131,10 +131,28 @@ export function DataTable<TData extends { id: string | number }>({
     []
   )
   const [sorting, setSorting] = useState<SortingState>([])
-  const [pagination, setPagination] = useState({
-    pageIndex: 0,
-    pageSize: 10,
+  const [pagination, setPagination] = useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = sessionStorage.getItem(`table-pagination-${searchKey}`)
+      if (saved) {
+        try {
+          return JSON.parse(saved)
+        } catch (e) {
+          console.error(e)
+        }
+      }
+    }
+    return {
+      pageIndex: 0,
+      pageSize: 10,
+    }
   })
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && !manualPagination) {
+      sessionStorage.setItem(`table-pagination-${searchKey}`, JSON.stringify(pagination))
+    }
+  }, [pagination, searchKey, manualPagination])
   
   const currentPagination = manualPagination && controlledPagination ? controlledPagination : pagination
   const handlePaginationChange = manualPagination && onPaginationChange ? onPaginationChange : setPagination
@@ -178,6 +196,7 @@ export function DataTable<TData extends { id: string | number }>({
     getSortedRowModel: getSortedRowModel(),
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
+    autoResetPageIndex: false,
   })
 // Debounce search term for manual pagination
   const [searchTerm, setSearchTerm] = useState((table?.getColumn(searchKey)?.getFilterValue() as string) ?? "")

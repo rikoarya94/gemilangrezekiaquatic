@@ -20,10 +20,10 @@ export const getProducts = async (params?: GetProductsParams) => {
   try {
     const where = search
       ? {
-          name: {
-            contains: search,
-          },
-        }
+        name: {
+          contains: search,
+        },
+      }
       : {}
 
     const [products, total] = await Promise.all([
@@ -46,10 +46,10 @@ export const getProducts = async (params?: GetProductsParams) => {
       prisma.product.count({ where }),
     ])
 
-    return { 
-      data: products, 
-      total, 
-      pageCount: Math.ceil(total / pageSize) 
+    return {
+      data: products,
+      total,
+      pageCount: Math.ceil(total / pageSize)
     }
   } catch (error) {
     console.error(error)

@@ -259,7 +259,7 @@ export function ProfileForm() {
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction 
                   onClick={onDelete}
-                  className="bg-destructive text-white hover:bg-destructive/90"
+                  className="bg-destructive text-foreground transition-colors duration-500 hover:bg-destructive/90"
                 >
                   Continue
                 </AlertDialogAction>

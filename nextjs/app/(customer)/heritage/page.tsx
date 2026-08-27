@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function HeritagePage() {
   return (
-    <main className="bg-black text-white min-h-screen pt-20">
+    <main className="bg-background text-foreground min-h-screen pt-20">
       <HeritageBanner />
     </main>
   );

@@ -2,12 +2,11 @@
 // Extracted from apex/src/data/products.ts — hardcoded content for
 // customer-facing pages (Heritage, About, Atelier, Home sections).
 
-export const formatIDR = (n: number) =>
-  new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
+export const formatIDR = (n: number) => {
+  return "Rp " + new Intl.NumberFormat("id-ID", {
     maximumFractionDigits: 0,
   }).format(n);
+};
 
 // ─── Heritage Timeline (Home + Heritage Page) ─────────────────────
 export const heritage = [
@@ -133,12 +132,12 @@ export const ecosystemFeatures = [
 
 // ─── Heritage Archive Images (Home Heritage Section) ─────────────
 export const heritageArchiveImages = [
-  "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&q=80&w=900",
-  "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=900",
-  "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=900",
-  "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&q=80&w=900",
-  "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=900",
-  "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&q=80&w=900",
+  "/heritage/01_beginnings.png",
+  "/heritage/02_bloodlines.png",
+  "/heritage/03_trust.png",
+  "/heritage/04_experience.png",
+  "/heritage/05_expansion.png",
+  "/heritage/06_flagship.png",
 ];
 
 // ─── Atelier Page Data ───────────────────────────────────────────

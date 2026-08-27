@@ -46,33 +46,33 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
     resolver: zodResolver(FishSchema) as any /* eslint-disable-line @typescript-eslint/no-explicit-any */,
     defaultValues: initialData
       ? {
-          productId: initialData.productId,
-          bloodlineId: initialData.bloodlineId || "",
-          code: initialData.code,
-          name: initialData.name || "",
-          gender: initialData.gender,
-          size: initialData.size || 0,
-          age: initialData.age || 0,
-          price: initialData.price,
-          stock: initialData.stock ?? 1,
-          status: initialData.status,
-          featured: initialData.featured ?? false,
-          description: initialData.description || "",
-        }
+        productId: initialData.productId,
+        bloodlineId: initialData.bloodlineId || "",
+        code: initialData.code,
+        name: initialData.name || "",
+        gender: initialData.gender,
+        size: initialData.size || 0,
+        age: initialData.age || 0,
+        price: initialData.price,
+        stock: initialData.stock ?? 1,
+        status: initialData.status,
+        featured: initialData.featured ?? false,
+        description: initialData.description || "",
+      }
       : {
-          productId: "",
-          bloodlineId: "",
-          code: "",
-          name: "",
-          gender: FishGender.UNKNOWN,
-          size: 0,
-          age: 0,
-          price: 0,
-          stock: 1,
-          status: FishStatus.AVAILABLE,
-          featured: false,
-          description: "",
-        },
+        productId: "",
+        bloodlineId: "",
+        code: "",
+        name: "",
+        gender: FishGender.UNKNOWN,
+        size: 0,
+        age: 0,
+        price: 0,
+        stock: 1,
+        status: FishStatus.AVAILABLE,
+        featured: false,
+        description: "",
+      },
   })
 
   const mutation = useMutation({
@@ -87,12 +87,7 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
         toast.success(result.success)
         await queryClient.invalidateQueries({ queryKey: ["fishes"] })
         router.refresh()
-        // If it's a create, let's redirect to the edit page so they can upload media and certs!
-        if (!initialData && (result as any /* eslint-disable-line @typescript-eslint/no-explicit-any */).data?.id) {
-          router.push(`/dashboard/fishes/${(result as any /* eslint-disable-line @typescript-eslint/no-explicit-any */).data.id}/edit`)
-        } else {
-          router.push("/dashboard/fishes")
-        }
+        router.back()
       } else {
         toast.error(result.error)
       }
@@ -119,7 +114,7 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
               <FormItem>
                 <FormLabel>Fish Code (Unique)</FormLabel>
                 <FormControl>
-                  <Input placeholder="E.g., KOI-001" {...field} />
+                  <Input placeholder="E.g., FSH-001" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -148,8 +143,8 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Product Catalog</FormLabel>
-                <Select 
-                  onValueChange={field.onChange} 
+                <Select
+                  onValueChange={field.onChange}
                   value={field.value}
                   defaultValue={field.value}
                 >
@@ -177,8 +172,8 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Bloodline (Optional)</FormLabel>
-                <Select 
-                  onValueChange={field.onChange} 
+                <Select
+                  onValueChange={field.onChange}
                   value={field.value || ""}
                   defaultValue={field.value || ""}
                 >
@@ -209,8 +204,8 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Gender</FormLabel>
-                <Select 
-                  onValueChange={field.onChange} 
+                <Select
+                  onValueChange={field.onChange}
                   value={field.value}
                   defaultValue={field.value}
                 >
@@ -237,10 +232,10 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
               <FormItem>
                 <FormLabel>Size (cm)</FormLabel>
                 <FormControl>
-                  <Input 
-                    type="number" 
-                    step="0.1" 
-                    placeholder="E.g., 45.5" 
+                  <Input
+                    type="number"
+                    step="0.1"
+                    placeholder="E.g., 45.5"
                     value={field.value === 0 || isNaN(field.value!) ? "" : field.value!}
                     onChange={(e) => field.onChange(isNaN(e.target.valueAsNumber) ? 0 : e.target.valueAsNumber)}
                   />
@@ -257,10 +252,10 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
               <FormItem>
                 <FormLabel>Age (Months/Years)</FormLabel>
                 <FormControl>
-                  <Input 
-                    type="number" 
-                    step="1" 
-                    placeholder="E.g., 18" 
+                  <Input
+                    type="number"
+                    step="1"
+                    placeholder="E.g., 18"
                     value={field.value === 0 || isNaN(field.value!) ? "" : field.value!}
                     onChange={(e) => field.onChange(isNaN(e.target.valueAsNumber) ? 0 : e.target.valueAsNumber)}
                   />
@@ -279,9 +274,9 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
               <FormItem>
                 <FormLabel>Price (IDR)</FormLabel>
                 <FormControl>
-                  <Input 
-                    type="number" 
-                    placeholder="E.g., 15000000" 
+                  <Input
+                    type="number"
+                    placeholder="E.g., 15000000"
                     value={field.value === 0 || isNaN(field.value) ? "" : field.value}
                     onChange={(e) => field.onChange(isNaN(e.target.valueAsNumber) ? 0 : e.target.valueAsNumber)}
                   />
@@ -298,9 +293,9 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
               <FormItem>
                 <FormLabel>Stock</FormLabel>
                 <FormControl>
-                  <Input 
-                    type="number" 
-                    placeholder="1" 
+                  <Input
+                    type="number"
+                    placeholder="1"
                     value={field.value === 0 || isNaN(field.value) ? "" : field.value}
                     onChange={(e) => field.onChange(isNaN(e.target.valueAsNumber) ? 0 : e.target.valueAsNumber)}
                   />
@@ -316,8 +311,8 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Status</FormLabel>
-                <Select 
-                  onValueChange={field.onChange} 
+                <Select
+                  onValueChange={field.onChange}
                   value={field.value}
                   defaultValue={field.value}
                 >
@@ -345,11 +340,11 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
             <FormItem>
               <FormLabel>Description</FormLabel>
               <FormControl>
-                <Textarea 
-                  placeholder="Describe fish quality, body shape, pattern details..." 
-                  rows={6} 
-                  {...field} 
-                  value={field.value || ""} 
+                <Textarea
+                  placeholder="Describe fish quality, body shape, pattern details..."
+                  rows={6}
+                  {...field}
+                  value={field.value || ""}
                 />
               </FormControl>
               <FormMessage />
@@ -381,12 +376,12 @@ export function FishForm({ initialData, products, bloodlines }: FishFormProps) {
         <div className="flex gap-4">
           <Button type="submit" disabled={isLoading}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {initialData ? "Update Details" : "Create Fish & Continue to Media"}
+            {initialData ? "Update Details" : "Create Fish"}
           </Button>
           <Button
             type="button"
             variant="outline"
-            onClick={() => router.push("/dashboard/fishes")}
+            onClick={() => router.back()}
           >
             Cancel
           </Button>

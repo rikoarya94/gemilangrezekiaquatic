@@ -10,11 +10,11 @@ interface FishPageProps {
 
 export async function generateMetadata({ params }: FishPageProps): Promise<Metadata> {
   const { code } = await params;
-  const fish = await prisma.fish.findUnique({ 
+  const fish = await prisma.fish.findUnique({
     where: { code },
     include: { product: true }
   });
-  
+
   if (!fish) {
     return { title: "Ikan Not Found" };
   }
@@ -35,8 +35,15 @@ export default async function FishDetailPage({ params }: FishPageProps) {
       images: {
         orderBy: { sortOrder: "asc" },
       },
-      product: true,
-      bloodline: true,
+      product: {
+        include: {
+          breeder: true,
+          bloodline: true,
+        }
+      },
+      certificates: {
+        orderBy: { issueDate: "desc" }
+      },
     },
   });
 
@@ -52,13 +59,16 @@ export default async function FishDetailPage({ params }: FishPageProps) {
     stock: fish.stock,
     description: fish.description || fish.product.description,
     productName: fish.product.name,
-    productCategory: fish.product.name, // Using product name as category
-    bloodline: fish.bloodline?.name || null,
+    productCategory: fish.product.name,
+    bloodline: fish.product.bloodline?.name || null,
+    bloodlineObj: fish.product.bloodline,
+    breederObj: fish.product.breeder,
     origin: fish.product.origin,
     gender: fish.gender,
     size: fish.size,
     age: fish.age,
     images: fish.images.map((img) => img.url),
+    certificates: fish.certificates,
   };
 
   const session = await auth();

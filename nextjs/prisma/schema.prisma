@@ -2,7 +2,8 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client-js"
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.0.x", "rhel-openssl-3.0.x", "debian-openssl-1.1.x"]
 }
 
 datasource db {
@@ -57,21 +58,21 @@ model Session {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String?   @unique
-  emailVerified DateTime? @map("email_verified")
-  image         String?
-  password      String?
-  role          UserRole  @default(CUSTOMER)
-  twoFactorSecret String? @map("two_factor_secret")
-  isTwoFactorEnabled Boolean @default(false) @map("is_two_factor_enabled")
+  id                    String                 @id @default(cuid())
+  name                  String?
+  email                 String?                @unique
+  emailVerified         DateTime?              @map("email_verified")
+  image                 String?
+  password              String?
+  role                  UserRole               @default(CUSTOMER)
+  twoFactorSecret       String?                @map("two_factor_secret")
+  isTwoFactorEnabled    Boolean                @default(false) @map("is_two_factor_enabled")
   twoFactorConfirmation TwoFactorConfirmation?
-  accounts      Account[]
-  sessions      Session[]
-  articles      Article[]
-  cart          Cart?
-  orders        Order[]
+  accounts              Account[]
+  sessions              Session[]
+  articles              Article[]
+  cart                  Cart?
+  orders                Order[]
 
   @@map("users")
 }
@@ -114,9 +115,8 @@ model PasswordResetToken {
   @@map("password_reset_tokens")
 }
 
-
 model Breeder {
-  id          String   @id @default(cuid())
+  id String @id @default(cuid())
 
   name        String
   country     String?
@@ -124,156 +124,162 @@ model Breeder {
   logo        String?
   description String? @db.Text
 
-  products    Product[]
+  products Product[]
+  bloodlines Bloodline[]
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("breeders")
 }
 
 model Bloodline {
-  id          String   @id @default(cuid())
+  id String @id @default(cuid())
+
+  breederId   String?
+  breeder     Breeder? @relation(fields: [breederId], references: [id])
 
   name        String
   country     String?
   description String? @db.Text
 
-  fishes      Fish[]
+  products Product[]
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("bloodlines")
 }
 
 model Product {
-  id              String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  breederId       String?
+  breederId String?
 
-  name            String
-  slug            String   @unique
+  name String
+  slug String @unique
 
-  description     String?  @db.Text
+  description String? @db.Text
 
-  scientificName  String?
-  origin          String?
+  scientificName String?
+  origin         String?
 
-  featured        Boolean  @default(false)
-  published       Boolean  @default(false)
+  featured  Boolean @default(false)
+  published Boolean @default(false)
 
-  breeder         Breeder? @relation(fields: [breederId], references: [id])
+  breeder Breeder? @relation(fields: [breederId], references: [id])
+  bloodlineId String?
+  bloodline Bloodline? @relation(fields: [bloodlineId], references: [id])
 
-  fishes          Fish[]
+  fishes Fish[]
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("products")
 }
 
 model Fish {
-  id              String      @id @default(cuid())
+  id String @id @default(cuid())
 
-  productId       String
-  bloodlineId     String?
+  productId   String
 
-  code            String      @unique
-  name            String?
 
-  gender          FishGender  @default(UNKNOWN)
+  code String  @unique
+  name String?
 
-  size            Float?
-  age             Int?
+  gender FishGender @default(UNKNOWN)
 
-  price           Float
+  size Float?
+  age  Int?
 
-  stock           Int         @default(1)
+  price Float
 
-  status          FishStatus  @default(AVAILABLE)
+  stock Int @default(1)
 
-  featured        Boolean     @default(false)
+  status FishStatus @default(AVAILABLE)
 
-  description     String?     @db.Text
+  featured Boolean @default(false)
 
-  product         Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
-  bloodline       Bloodline?  @relation(fields: [bloodlineId], references: [id])
+  description String? @db.Text
 
-  images          FishImage[]
-  videos          FishVideo[]
-  certificates    Certificate[]
-  cartItems       CartItem[]
-  orderItems      OrderItem[]
+  product   Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
 
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+
+  images       FishImage[]
+  videos       FishVideo[]
+  certificates Certificate[]
+  cartItems    CartItem[]
+  orderItems   OrderItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("fishes")
 }
 
 model FishImage {
-  id          String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  fishId      String
+  fishId String
 
-  url         String
-  alt         String?
+  url String
+  alt String?
 
-  featured    Boolean  @default(false)
+  featured Boolean @default(false)
 
-  sortOrder   Int      @default(0)
+  sortOrder Int @default(0)
 
-  fish        Fish @relation(fields: [fishId], references: [id], onDelete: Cascade)
+  fish Fish @relation(fields: [fishId], references: [id], onDelete: Cascade)
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("fish_images")
 }
 
 model FishVideo {
-  id          String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  fishId      String
+  fishId String
 
-  url         String
-  thumbnail   String?
+  url       String
+  thumbnail String?
 
-  fish        Fish @relation(fields: [fishId], references: [id], onDelete: Cascade)
+  fish Fish @relation(fields: [fishId], references: [id], onDelete: Cascade)
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("fish_videos")
 }
 
 model Certificate {
-  id                  String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  fishId              String
+  fishId String
 
-  certificateNumber   String?
-  issuer              String?
+  certificateNumber String?
+  issuer            String?
 
-  issueDate           DateTime?
+  issueDate DateTime?
 
-  fileUrl             String?
+  fileUrl String?
 
-  fish                Fish @relation(fields: [fishId], references: [id], onDelete: Cascade)
+  fish Fish @relation(fields: [fishId], references: [id], onDelete: Cascade)
 
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("certificates")
 }
 
 model Cart {
-  id        String   @id @default(cuid())
-  userId    String   @unique @map("user_id")
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id     String @id @default(cuid())
+  userId String @unique @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  items     CartItem[]
+  items CartItem[]
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -282,21 +288,20 @@ model Cart {
 }
 
 model CartItem {
-  id        String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  cartId    String   @map("cart_id")
-  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  cartId String @map("cart_id")
+  cart   Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
 
-  fishId    String   @map("fish_id")
-  fish      Fish     @relation(fields: [fishId], references: [id], onDelete: Cascade)
+  fishId String @map("fish_id")
+  fish   Fish   @relation(fields: [fishId], references: [id], onDelete: Cascade)
 
-  quantity  Int      @default(1)
+  quantity Int @default(1)
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@unique([cartId, fishId])
-
   @@map("cart_items")
 }
 
@@ -306,7 +311,7 @@ model Article {
   content   String   @db.Text
   slug      String   @unique
   published Boolean  @default(false)
-  image     String?  // Menyimpan path relatif file gambar (misal: /uploads/image.png)
+  image     String? // Menyimpan path relatif file gambar (misal: /uploads/image.png)
   authorId  String   @map("author_id")
   author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now()) @map("created_at")
@@ -323,38 +328,38 @@ enum OrderStatus {
 }
 
 model Order {
-  id              String      @id @default(uuid())
-  userId          String      @map("user_id")
-  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
+  id     String @id @default(uuid())
+  userId String @map("user_id")
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   totalAmount     Float       @map("total_amount")
   status          OrderStatus @default(PENDING)
   xenditInvoiceId String?     @unique @map("xendit_invoice_id") // ID Invoice dari Xendit (Audit Log)
-  paymentMethod   String?     @map("payment_method")            // Metode pembayaran (Virtual Account, E-Wallet, Retail, dll)
-  paymentLog      Json?       @map("payment_log")               // Payload JSON mentah dari webhook Xendit
-  
-  items           OrderItem[]
-  
-  createdAt       DateTime    @default(now()) @map("created_at")
-  updatedAt       DateTime    @updatedAt @map("updated_at")
+  paymentMethod   String?     @map("payment_method") // Metode pembayaran (Virtual Account, E-Wallet, Retail, dll)
+  paymentLog      Json?       @map("payment_log") // Payload JSON mentah dari webhook Xendit
+
+  items OrderItem[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("orders")
 }
 
 model OrderItem {
-  id        String    @id @default(uuid())
-  
-  orderId   String    @map("order_id")
-  order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  
-  fishId    String    @map("fish_id")
-  fish      Fish      @relation(fields: [fishId], references: [id], onDelete: Cascade)
-  
-  quantity  Int
-  price     Float
-  
-  createdAt DateTime  @default(now()) @map("created_at")
-  updatedAt DateTime  @updatedAt @map("updated_at")
+  id String @id @default(uuid())
+
+  orderId String @map("order_id")
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  fishId String @map("fish_id")
+  fish   Fish   @relation(fields: [fishId], references: [id], onDelete: Cascade)
+
+  quantity Int
+  price    Float
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("order_items")
 }

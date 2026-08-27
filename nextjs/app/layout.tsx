@@ -29,6 +29,9 @@ export const metadata: Metadata = {
     default: process.env.NEXT_PUBLIC_APP_NAME || "Next.js Starter",
   },
   description: "A professional Next.js starter with authentication, dashboard, and settings.",
+  icons: {
+    icon: "/favicon.ico?v=2",
+  },
 };
 
 import { ThemeProvider } from "@/components/theme-provider";
@@ -48,7 +51,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} ${inter.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <SessionProvider>
           <QueryProvider>
             <ThemeProvider

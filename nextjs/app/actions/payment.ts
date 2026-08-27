@@ -48,7 +48,7 @@ export async function createPaymentLink(orderId: string): Promise<PaymentLinkRes
     }
 
     const appUrl = process.env.NEXTAUTH_URL || "http://localhost:3000"
-    const redirectUrl = `${appUrl}/dashboard/orders/${order.id}`
+    const redirectUrl = `${appUrl}/user/orders`
 
     const amount = Number(order.totalAmount)
     const invoice = await createXenditInvoice({
@@ -161,7 +161,7 @@ export async function checkoutCart(): Promise<PaymentLinkResult> {
 
     // 4. Generate URL pembayaran Xendit Invoice
     const appUrl = process.env.NEXTAUTH_URL || "http://localhost:3000"
-    const redirectUrl = `${appUrl}/dashboard/orders/${newOrder.id}`
+    const redirectUrl = `${appUrl}/user/orders`
 
     const invoice = await createXenditInvoice({
       externalId: newOrder.id,
